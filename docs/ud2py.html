@@ -38,6 +38,35 @@
 
 <main>
 
+<!-- Per tal d'aprofitar les funcions en les estructures, s'ha d'avançar abans.  -->    
+<!--  També s'ha de canviar l'ordre en els exercicis.  modificar a principi de curs  !!
+
+<section id="funcionsi">
+    <div class="ras">   RA3. Escriu i depura codi, analitzant i utilitzant les estructures de control del llenguatge.</div>
+
+    <h1>Funcions incorporades de Python</h1>
+    <p>Abans d'introduir les estructures de control (if, for, while, ..), aprendrem a utilitzar algunes de les funcions incorporades de Python (built-in functions).</p>
+    <p>Aquestes funcions ens permeten realitzar operacions habituals, llegir dades introduïdes per l'usuari, convertir tipus de dades, fer càlculs i mostrar resultats, sense necessitat de programar aquestes funcionalitats des de zero. </p>
+    <p>D'aquesta manera, podrem començar a construir programes senzills i funcionals utilitzant una seqüència d'instruccions. Això ens ajudarà a familiaritzar-nos amb Python i a consolidar conceptes com les variables, els tipus de dades, els operadors i les expressions.</p>
+
+<ul> <strong>Objectius</strong>
+    <li>Reduir la complexitat inicial: </li>
+    <li>Obtindre resultats útils des del principi:</li>
+    <li>Entendre que programar és combinar instruccions</li>
+    <li>Introduir les funcions com a eines, no com a conceptes abstractes</li>
+    <li>Preparar millor l'aprenentatge de les estructures de control</li>
+</ul>
+<p>Una vegada adquirida aquesta base, introduirem les estructures de control, que ens permetran donar un pas més: crear programes capaços de prendre decisions i repetir instruccions.</p>
+......
+
+
+    
+</section>
+     
+-->
+
+
+
 <section id="estructures">
     <div class="ras">   RA3. Escriu i depura codi, analitzant i utilitzant les estructures de control del llenguatge.</div>
 
@@ -73,9 +102,29 @@ print("El doble de la teva edat és", edat_doble)               </code></pre>
       
         <h3>Fluxe de Control</h3>
         
-        <p>      En l'execució seqüencial, el flux de control sempre segueix el codi de dalt a baix. No hi ha salts de línia ni condicions que puguen alterar aquest ordre.         </p>
-        <p>           Això és el que fa que el programa siga molt senzill de comprendre i mantenir en comparació amb programes més complexos que utilitzen altres estructures de control com condicions, bucles o funcions.         </p>
-        <p>       L'execució seqüencial és la forma més bàsica d'execució en un programa. Cada línia s'executa una darrere de l'altra. Encara que aquest tipus d'execució és útil per a programes senzills, la majoria de programes utilitzen estructures de control com <code>if</code>, <code>for</code>, <code>while</code>, etc., per gestionar fluxos de control més complexos.         </p>
+        <p>En l'execució seqüencial, el flux de control sempre segueix el codi de dalt a baix. No hi ha salts de línia ni condicions que puguen alterar aquest ordre.         </p>
+        <p>  Això és el que fa que el programa siga molt senzill de comprendre i mantenir en comparació amb programes més complexos 
+            que utilitzen altres estructures de control com condicions, bucles o funcions.         </p>
+        <p>L'execució seqüencial és la forma més bàsica d'execució en un programa. Cada línia s'executa una darrere de l'altra. 
+            Encara que aquest tipus d'execució és útil per a programes senzills, la majoria de programes utilitzen estructures de 
+            control com <code>if</code>, <code>for</code>, <code>while</code>, etc., per gestionar fluxos de control més complexos.       </p>
+        <pre><code># En python es poden posar més d'una instrucció en una sola línia usant el  ;  
+# Estes instruccions s'executaran seqüencialment
+x = 10 ; y = 12 ; z = x + y ; print(z) ; print(type(z))
+22
+&lt;class 'int'>            </code></pre>
+<p>Igual que es poden posar varies instruccions en una sola línia, <strong>python</strong> permet posar una instrucció en varies línies. Es pot fer de dos formes. </p>
+<pre># Una: amb el  \
+x = 1 + 2 + 3 + 4 + \
+5 + 6 + 7    
+</pre>
+<pre># Dos: Si estem dins d'un bloc amb paréntesis, no cal el \
+x = (1 + 2 + 3 + 4 + 
+5 + 6 + 7 )
+</pre>
+<!--  També en cridades a funcions   x = f (3,
+  4,
+  5)-->
       
 </section>         
 
@@ -575,21 +624,24 @@ print('=====  Fin del programa  =====')</code></pre>
         <li>Funcions de la biblioteca standard de Python : <strong><code>import</code></strong></li>
         <li>Funcions de paquets de tercers (“third-party packages”) : <strong><code> pip install  +  import</code></strong></li>
         <li><strong>Funcions personalitzades</strong> Funcions definides per l'usuari : <strong><code>def</code></strong></li>
+    
     <h1>Funcions incorporades (built-in)</h1>
     <p>En Python, un built-in és un element que està disponible automàticament quan arranca l’intèrpret</p>
     <h2>Funcions de Conversió de tipus</h2>
     <p>Python inclou diverses funcions per convertir entre diferents tipus de dades:</p>
     <ul>
         <li><code>int()</code>: Converteix a un enter. <br>
-        &nbsp;&nbsp;(string, float, bool, → a int) </li>
-        <li><code>float()</code>: Converteix a un número decimal (float). <br>
-        &nbsp;&nbsp;(string, int, bool, → a float) </li></li>
+        &nbsp;&nbsp;(string, float, bool, → a int) ...  Molt útil combinat amb <code>input()</code> </li>
+        <li><code>float()</code>: Converteix a un número decimal (float).  <br>
+        &nbsp;&nbsp;(string, int, bool, → a float) ...   Molt útil combinat amb <code>input()</code> </li>
         <li><code>str()</code>: Converteix a una cadena de text.</li>
         <li><code>bool()</code>: Converteix a un valor booleà (<code>True</code> o <code>False</code>).</li>
         <li><code>bin()</code>: Converteix un enter a la seua representació binària com a cadena.</li>
-        <li><code>chr()</code>: Converteix un codi Unicode a <strong>un</strong> caràcter.</li>
-        <li><code>ord()</code>: Converteix <strong>un</strong> caràcter a un codi Unicode.</li>
+        <li><code>chr()</code>: Converteix un codi (numèric) Unicode a <strong>un</strong> caràcter.</li>
+        <li><code>ord()</code>: Converteix <strong>un</strong> caràcter a un codi (nombre) Unicode.</li>
     </ul>
+    <div class="activitat">    <strong>Activitat </strong>  <p> Obri el REPL i practica cada funció. Observa els resultats. </div>
+
     <p> <strong>ASCII i Unicode </strong>Al final de la unitat hi ha una ampliació d'este punt d'ASCII i Unicode</p>
     <pre><code>Exemples:  int("123") # 123 ,  int("-45") # -45 ,  int("1010", 2)  # 10 (binari)   , int("FF", 16) # 255 (hexadecimal) 
 int(3.9)  # 3 (Trunca la part decimal (no arrodonix))    int(-3.9)  # -3  ,   int(True)  # 1   int(False)  # 0 
@@ -614,13 +666,14 @@ bool("False")  # True 😅 </code></pre>
     <ul>
         <li><code>abs(x)</code>: Retorna el valor absolut de <code>x</code>.</li>
         <li><code>round(x) </code>: Retorna el valor de <code>x</code> arrodonit a l'enter més proper. <br>
-            (Python usa <strong>round half to even</strong> (arrodoniment bancari))</li>
+            (Python usa <strong>round half to even</strong> (arrodoniment bancari)) Selecciona l'enter parell més pròxim quan hi ha un empat exacte a .5</li>
         <li><code> round(x,d) </code>: Retorna el valor de <code>x</code> arrodonit al float amb <code>d</code> decimals més proper. <br></li>
-        <li><code>max(numeros)</code>: Retorna el valor màxim de la llista de <code>numeros</code>.</li>
-        <li><code>min(numeros)</code>: Retorna el valor mínim de la llista de <code>numeros</code>.</li>
-        <li><code>sum(numeros)</code>: Retorna la suma de tots els elements de la llista de <code>numeros</code>.</li>
-        <li><code>divmod(a, b)</code>: Retorna una tupla amb el quocient i el residu de la divisió de <code>a</code> per <code>b</code>.</li>
+        <li><code>divmod(a, b)</code>: Retorna una 'tupla' amb el quocient i el residu de la divisió de <code>a</code> per <code>b</code>.</li>
+        <li><code>max(numeros)</code>: Retorna el valor màxim de la 'llista' de <code>numeros</code>.(o elements comparables) (o una cadena)</li>
+        <li><code>min(numeros)</code>: Retorna el valor mínim de la 'llista' de <code>numeros</code>. (o elements comparables) (o una cadena)</li>
+        <li><code>sum(numeros)</code>: Retorna la suma de tots els elements de la 'llista' de <code>numeros</code>.</li>
     </ul>
+       <div class="activitat">    <strong>Activitat </strong>  <p> Obri el REPL i practica les funcions: <code>abs, round, divmod</code>. </div>
 
     <h2>Enllaços d'interès</h2>
     <p>Per a més funcions útils de Python, consulta la documentació oficial: <a href="https://docs.python.org/es/3.13/library/functions.html" target="_blank">Funcions Built-In en Python</a></p>
@@ -630,6 +683,8 @@ bool("False")  # True 😅 </code></pre>
 
     <h2>Funcions comunes per treballar amb cadenes:</h2>
     <p class="alert"> Us de funcions:   'pedro'.upper()  v.upper()  <s>upper(v)</s>   pero…  len('sdfs')  <s>v.len()</s> str(335)</p>
+    <p>La majoria de les operacions específiques de les cadenes de text (funcions sobre cadenes) es proporcionen mitjançant <strong>mètodes</strong>.  
+    Els mètodes s'invoquen escrivint el nom de la variable o de la cadena, seguit d'un punt (.) i del nom del mètode amb els seus parèntesis.</p>
     <ul>
         <li><code>upper()</code>: Retorna la cadena en majúscules. <code>'pedro'.upper()</code> → <strong>'PEDRO'</strong></li>
         <li><code>lower()</code>: Retorna la cadena en minúscules. <code>'PEDRO'.lower()</code> → <strong>'pedro'</strong></li>
@@ -655,17 +710,23 @@ bool("False")  # True 😅 </code></pre>
         <li><code>ljust(width)</code>: Justifica la cadena a l'esquerra en un camp de llargada especificada. <code>'hola'.ljust(8)</code> → <strong>'hola&nbsp;&nbsp;&nbsp;&nbsp; '</strong></li>
         <li><code>rjust(width)</code>: Justifica la cadena a la dreta en un camp de llargada especificada. <code>'hola'.rjust(8)</code> → <strong>'&nbsp;&nbsp;&nbsp;&nbsp;hola'</strong></li>
     </ul>
+   <div class="activitat">    <strong>Activitat </strong>  <p> Obri el REPL i practica cada funció. (de cadenes) </div>    
 
   <hr><hr>  <h1>Funcions de la biblioteca standard de Python</h1>
     <p>La biblioteca estàndard de Python és el conjunt de mòduls i paquets que venen inclosos oficialment amb Python, però <strong>no es poden usar
         directament</strong> (com les funcions "buit-in"). Primer s'ha d'importar el mòdul amb la instrucció <code>import</code>        </p>
-    <pre>#Exemple
-import os     # Esta instrucció sols es posa una vegada i al principi del codi </pre>
+    <pre># Exemple
+import os   # Esta instrucció sols es posa una vegada i al principi del codi </pre>
+<pre># Exemple d'us d'una funció
+os.system('clear')  # Neteja de pantalla / consola   </pre>
+<!-- altres funcions interessants :  	os.listdir('.')   os.path.exists()    os.getcwd()   
+ 	os.mkdir('proves')      os.remove('prova.txt')      os.rename('a.txt', 'b.txt')-->
+
     <h2>Nombres aleatoris</h2>
     <p>Els nombres aleatoris són nombres que es generen a l’atzar, és a dir, sense seguir cap patró previsible. 
-        Cada nombre té la mateixa probabilitat de sortir, i no es pot saber quin serà el següent.</p>
+        Cada nombre té la mateixa probabilitat d'eixir, i no es pot saber quin serà el següent.</p>
     <ul> Exemples
-        <li>Llançar un dau: pot sortir 1, 2, 3, 4, 5 o 6 de manera aleatòria.</li>
+        <li>Llançar un dau: pot eixir 1, 2, 3, 4, 5 o 6 de manera aleatòria.</li>
         <li>Traure una carta d’una baralla barrejada.</li>
         <li>Un número que genera un ordinador “a l’atzar” entre 1 i 100.</li>
     </ul>
@@ -683,6 +744,7 @@ import random   # Al principi del codi
 
 # Més endavant, en qualsevol lloc del codi, i les vegades que siga necessari..
 x=random.randint(1,21)  # genera un nombre aleatori entre 1 i 21 (inclosos)        </pre>
+   <div class="activitat">    <strong>Activitat </strong>  <p> Obri el REPL i practica cada funció. (de random) </div>
 
     <h2>Dates</h2>
     <p>Per poder treballar amb dates en python es necessita importar funcions específiques de la biblioteca standard <code><strong>datetime</strong></code>. La primera que usarem per obtenir
@@ -703,7 +765,9 @@ print(ara.hour)
 print(ara.minute)
 print(ara.second)  </pre>
 
-<!--   <h2>Funció <code>eval()</code></h2>
+   <div class="activitat">    <strong>Activitat </strong>  <p> Obri el REPL i practica cada funció. (de dates) </div>
+
+  <!-- <h2>Funció <code>eval()</code></h2>
     <p><code>eval()</code> és una funció que permet executar una cadena de text com a codi Python. Pot ser perillosa si s'utilitza amb dades no fiables, ja que pot executar qualsevol codi Python.</p>
     <p>Exemple d'ús:</p>
     <pre><code>eval('x+1')</code></pre>
@@ -711,14 +775,21 @@ print(ara.second)  </pre>
 
         <h5>• <code>math</code>: Funcions matemàtiques.</h5>
         <pre><code>import math
-    print(math.sqrt(16))  # arrel quadrada → 4.0
-    print(math.pi)        # π
-    # altres funcions com:   sin, cos, tan, e, log, pow, factorial...  </code></pre>
+print(math.sqrt(16))  # arrel quadrada → 4.0
+print(math.pi)        # π
+# altres funcions com:  ceil, floor, factorial, pow, sin, cos, tan, e, log ...  </code></pre>
     
         <h5>• <code>os</code>: Operacions del sistema operatiu.</h5>
         <pre><code>import os
-    print(os.getcwd())  # Obtén el directori actual.
-    # altres funcions: chdir('..')  listdir() mkdir() ....   </code></pre>
+print(os.getcwd())  # Obtén el directori actual.
+# altres funcions: chdir('..')  listdir()  mkdir() ....   </code></pre>
+    <!-- altres funcions interessants :  	os.listdir('.')   os.path.exists()    os.getcwd()   
+ 	os.mkdir('proves')      os.remove('prova.txt')      os.rename('a.txt', 'b.txt')-->  
+    
+        <h5>• <code>sys</code>: Informació de python .</h5>
+        <pre><code>import sys
+sys.version()     sys.platform()        
+sys.exit()  # Acaba el programa en eixe moment.   </code></pre>    
     
         <h5>• <code>random</code>: Generació de números aleatoris.</h5>
         <pre><code>import random
@@ -759,7 +830,11 @@ import time
 time.sleep(4)  # 4 segons
 time.sleep(0.25)  # Espera un quart de segon      </pre></code>
 <p>S’utilitza molt per: temporitzadors, jocs, animacions, benchmarks, esperes i automatització.</p>
+<pre>time.time()	# Obté el temps actual en segons des de l'època Unix</pre>
 
+<p class="tips">No tot el que s'utilitza després d'un import són funcions.
+<br><code>Constants i atributs: math.pi, sys.version.</code>    
+</p>
 
 <h3>(Alguns) Mòduls inclosos en la biblioteca estàndard</h3>
     <ul>
@@ -837,9 +912,6 @@ curses.wrapper(main)  </code></pre>
 <p> <code>pygame</code> és una llibreria de tercers per a Python orientada principalment al desenvolupament de:
 videojocs 2D, multimèdia, gràfics interactius, animacions, entrada de teclat/ratolí, so.  == <a href="https://www.pygame.org/docs/">documentació oficial pygame</a></p>
 
-
-
-
     <h3>Altres biblioteques en Python</h3>
     
     <h3>Biblioteques externes populars</h3>
@@ -861,20 +933,29 @@ videojocs 2D, multimèdia, gràfics interactius, animacions, entrada de teclat/r
 
     <p><strong>Nota:</strong> Les biblioteques externes s’instal·len normalment amb <code>pip</code>, per exemple: <code>pip install numpy</code>.</p>
 
-
-
 </section>
 
 
 
-<section id="funcionsp">
 
-        <h1>Funcions Definides per l'Usuari en Python</h1>
-        <p>A més de les funcions incorporades en el llenguatge, Python permet la definició de funcions noves, també conegudes com a funcions definides per l'usuari.</p>
-        <p>Les funcions definides per l'usuari són blocs de codi reutilitzables que realitzen una tasca específica. Aquestes funcions es creen utilitzant la paraula clau <code>def</code>, seguida del nom de la funció i parèntesis que poden incloure paràmetres. El cos de la funció està indentat i pot incloure declaracions, càlculs i una declaració <code>return</code> per retornar un valor.</p>
-    
-        <h2>Exemple de Funció Definida per l'Usuari</h2>
-        <pre><code># Definir funció
+
+<section id="funcionsp">
+    <h1>Funcions en Python</h1>
+    <p>Les funcions en Python són blocs de codi que es poden reutilitzar per realitzar operacions específiques.
+        Aquestes poden ser :</p>
+    <li><strong>Funcions incorporades</strong> (Built-In Functions) que Python proporciona per realitzar 
+        operacions comunes com càlculs matemàtics, conversions de tipus de dades, obtenció d'informació del sistema, entre altres.</li>
+    <li>Funcions de la biblioteca standard de Python : <strong><code>import</code></strong></li>
+    <li>Funcions de paquets de tercers (“third-party packages”) : <strong><code> pip install  +  import</code></strong></li>
+    <li><strong>Funcions personalitzades</strong> Funcions definides per l'usuari : <strong><code>def</code></strong></li>    
+
+    <h1>Funcions Definides per l'Usuari en Python</h1>
+    <p>A més de les funcions incorporades en el llenguatge, Python permet la definició de funcions noves, també conegudes com a funcions definides per l'usuari.</p>
+    <p>Les funcions definides per l'usuari són blocs de codi reutilitzables que realitzen una tasca específica. Aquestes funcions es creen utilitzant la paraula clau <code>def</code>, seguida del nom de la funció i parèntesis que poden incloure paràmetres. El cos de la funció està indentat i pot incloure declaracions, càlculs i una declaració <code>return</code> per retornar un valor.</p>
+    <p>No es pot cridar una funció abans que haja sigut definida. Python executa el programa de dalt cap avall. Quan arriba a la definició <code>def saluda(...)</code> , crea la funció i la deixa disponible per a poder cridar-la posteriorment amb <code>saluda()</code>. </p>
+
+    <h2>Exemples de Funcions Definides per l'Usuari</h2>
+    <pre><code># Definir funció amb la paraula  "def"  +  identació del codi de la funció
 def saluda():
     print("Hola mon")
     print("Soc Python !!")
@@ -882,34 +963,59 @@ def saluda():
 # Cridar la funció
 saluda()      # Esta funció no retorna cap valor, sols imprimeix
               # En realitat torna el valor   None   </code> </pre>
-        <pre><code>def sumaEsp(a, b):
-    if a > b :        
-       resultat = a + b + b + 1
+        
+<pre><code># Una botiga aplica un descompte de 5 € si la compra supera els 50 €.
+def calcularPreu(preu):
+    if preu > 50:
+        resultat = preu - 5
     else:
-       resultat = a + a + b + 2
-    <strong>return</strong> resultat
+        resultat = preu
+
+    return resultat
 
 # Cridar la funció
-resultat_suma = sumaEsp(3, 5)    # Esta funció no imprimeix res, pero torna un valor
-print(resultat_suma)      # Eixida: 13
-print ( sumaEsp ( 243, 521) )  # Eixida 1009
-        </code></pre>
-        <p>En aquest exemple, la funció <code>sumaEsp(a, b)</code> rep dos paràmetres, <code>a</code> i <code>b</code>,
-             i retorna la seua suma "especial".</p>
-    
-        <h3>Components d'una Funció Definida per l'Usuari:</h3>
-        <ul>
-            <li><strong>Paraula clau <code>def</code>:</strong> S'utilitza per definir la funció.</li>
-            <li><strong>Nom de la funció:</strong> Un nom descriptiu per a la funció, seguit de parèntesis.</li>
-            <li><strong>Paràmetres:</strong> Opcionalment, una funció pot rebre valors externs mitjançant paràmetres.</li>
-            <li>:  Els dos punts indiquen que comença el bloc de codi <strong>indentat</strong></li>
-            <li><strong>Codi dins la funció:</strong> Blocs d'instruccions que realitzen l'operació desitjada. <strong>bloc indentat</strong></li>
-            <li><strong>Declaració <code>return</code>:</strong> Opcional, retorna un valor de la funció.</li>
-            Si una funció acaba i no executa l'ordre <code>return</code>, el valor de retorn es <code>None</code>
-        </ul>
-        <p>La indentació fa referència a la tècnica d'afegir espais al principi de les línies de codi, el que ajuda a delimitar visualment els blocs i les estructures de control.</p>
-    
-        <p>En Python, la indentació és molt important ja que és la manera que utilitza el llenguatge per definir l'estructura del codi, a diferència d'altres llenguatges que utilitzen claus (<code>{}</code>) per identificar els blocs. Un codi sense una correcta indentació pot generar errors d'execució o de lògica.</p>
+total = calcularPreu(60)
+
+print(total)  # Eixida: 55  </code> </pre>        
+<pre><code># Els menors de 12 anys paguen una entrada infantil de 5 €. La resta paguen 8 €.
+def preuEntrada(edat):
+    if edat < 12:
+        preu = 5
+    else:
+        preu = 8
+
+    return preu
+
+# Cridar la funció
+entrada = preuEntrada(10)
+
+print(entrada)  # Eixida: 5  </code></pre>     
+
+<p class="alert">No es poden fer servir noms de paraules reservades de python per definir una funció
+    <pre>def True():
+        pass
+# SyntaxError: invalid syntax      </pre>  </p>
+<p class="alert">Però si es poden redefinir funcions com <code>list</code> i això faria que la funció deixara de fer 
+el que fa habitualment i execute el codi de la nova definició. 
+<pre># Exemple
+def list():
+    print('Funció list')
+a = list('lletres')
+TypeError: list() takes 0 positional arguments but 1 was given  </pre> </p>
+
+<hr> <h3>Components d'una Funció Definida per l'Usuari:</h3>
+    <ul>
+        <li><strong>Paraula clau <code>def</code>:</strong> S'utilitza per definir la funció.</li>
+        <li><strong>Nom de la funció:</strong> Un nom descriptiu per a la funció, seguit de parèntesis.</li>
+        <li><strong>Paràmetres:</strong> Opcionalment, una funció pot rebre valors externs mitjançant paràmetres.</li>
+        <li>:  Els dos punts indiquen que comença el bloc de codi <strong>indentat</strong></li>
+        <li><strong>Codi dins la funció:</strong> Blocs d'instruccions que realitzen l'operació desitjada. <strong>bloc indentat</strong></li>
+        <li><strong>Declaració <code>return</code>:</strong> Opcional, retorna un valor de la funció.</li>
+        Si una funció acaba i no executa l'ordre <code>return</code>, el valor de retorn es <code>None</code>
+    </ul>
+    <p>La indentació fa referència a la tècnica d'afegir espais al principi de les línies de codi, el que ajuda a delimitar visualment els blocs i les estructures de control.</p>
+
+    <p>En Python, la indentació és molt important ja que és la manera que utilitza el llenguatge per definir l'estructura del codi, a diferència d'altres llenguatges que utilitzen claus (<code>{}</code>) per identificar els blocs. Un codi sense una correcta indentació pot generar errors d'execució o de lògica.</p>
 
     <h3>On / Quan definir les funcions</h3>    
     <p>S'ha de tindre en compte que, fins que no s'ha definit una funció, no es pot fer servir. 
@@ -920,8 +1026,18 @@ print ( sumaEsp ( 243, 521) )  # Eixida 1009
 def suma(a, b):
     return a + b    </code></pre>
 <pre><code>NameError: name 'suma' is not defined </code></pre>
-
     <p>Així que, quan abans, millor. Si pot ser, al principi del codi.</p>
+    <p>Nota: Python fa la comprovació a l'hora de la crida de la funció: Així, una funció sí que pot cridar una altra funció definida més avall,
+         sempre que la crida principal (execució) no s'execute fins que l'altra funció ja haja sigut definida.</p>
+<pre><code>def primera():
+    segona()
+
+def segona():
+    print("Hola!")
+
+primera()   </code></pre>
+
+
     <h3>Funcions amb Valor de Retorn</h3>
     <pre><code>def multiplicar(a, b):
     return a * b
@@ -1196,7 +1312,7 @@ def factorial(n):
 print(factorial(5))  # Resultat: 120
     </pre>
     <p>Elements imprescindibles d'una funció recursiva: <br>
-Cas base: És la condició d'eixida. Sense ell, la funció es cridaria infinitament i donaria un error de tipus RecursionError. <br>
+Cas base: És la condició d'eixida. Sense ell, la funció es cridaria infinitament i donaria un error de tipus <code>RecursionError</code> . <br>
 Cas recursiu: On la funció s'apropa progressivament al cas base. <br> </p>
 </section>
 
@@ -1336,7 +1452,27 @@ Aquesta funció pot ser utilitzada en altres mòduls.</code></pre>
 
     <p>El bloc dins de <code>if __name__ == "__main__":</code> no s'executarà perquè el fitxer no s'està executant directament.</p>
 
+    <h3>Utilitzar este bloc per avisar del que és i conté el fitxer .py</h3>
+<pre><code># Fitxer: compres.py
+
+def calcularPreu(preu, descompte):
+    resultat = preu - (preu * descompte / 100)
+    return resultat
+
+
+if __name__ == "__main__":
+    print("Aquest fitxer no és una aplicació independent.")
+    print("Conté funcions que poden ser utilitzades")
+    print("des d'altres programes mitjançant import.")</code></pre>
+<p>Un fitxer Python no sempre és un programa pensat per a executar-se directament. 
+    També pot ser un mòdul que conté funcions i eines que altres programes poden importar i utilitzar.
+
+El bloc <code>if __name__ == "__main__"</code>   permet controlar què passa quan executem directament aquest fitxer.</p>
 </section>
+
+
+
+
 
 <section id="ascii">
   <h1>ASCII / UNICODE</h1>
@@ -1612,7 +1748,7 @@ el quocient i residu de la divisió de dos nombres enters a i b, sent a≥0 i b>
 </div>
 
    <div class="activitat">
-  <strong>Activitat 9 </strong>
+  <strong>Activitat 9.a </strong>
 <p>Fes un programa que donat un nombre n, repetisca d’aquesta forma: un uns, dos dosos, tres tresos, etc. fins a n enes. <br>
 # Documenta el programa fent servir comentaris de python</p>  
   Entrada:  Un nombre enter n <br>
@@ -1623,16 +1759,37 @@ Introdueix el valor de n: 4
 1223334444</pre>
 </div>
 
+
+   <div class="activitat">
+  <strong>Activitat 9.b </strong>
+<p>Fer un programa que busque una lletra en una paraula. <br>
+  L'usuari el dona una paraula. El programa busca si la paraula conté la lletra 's'. <br>
+  Si la troba → diu en quina posició està la 's'  i fa  <strong>break</strong>. <br>
+  Si no la troba és perquè ha acabat el bucle sencer sense eixir-se'n → si hi ha <strong>ELSE</strong> (després del bucle), entrarà.  <br>
+  En este cas que imprimisca "La lletra 's' no està en la paraula &lt;la que ha introduït abans>"     <br>
+# Documenta el programa fent servir comentaris de python</p>  
+  Entrada:  Una paraula <br>
+  Procés: Repetir des de u fina a que trobe la lletra  <br>
+  Eixida: Dir per pantalla si la troba (i la posició) o no. <br>
+  <pre>Exemple :
+Introdueix una paraula: almusafes
+La lletra 's' està en la posició : 5
+Introdueix una paraula: cullera
+La lletra 's' no està en la paraula 'cullera'</pre>
+ ** Fes una variant del programa que diga les posicions si hi ha més d'una 'aparició' de la lletra 's'
+</div>
+-->
+
 <hr>  <hr>
 <h3>Exepcions</h3>
 <div class="activitat">
   <strong>Activitat 10 </strong>
-<p>Revisa les activitats anteriors i afegix exepcions per capturar posibles errors e'execució</p>  
+<p>Revisa les activitats anteriors i afegix exepcions per capturar posibles errors d'execució</p>  
   
 </div>
 
 <hr>  <hr>
-<h3>Funcions</h3>
+<h3>Funcions incorporades</h3>
 <div class="activitat">
   <strong>Activitat 11 </strong>
 <p> Demana un número decimal i mostra: <br>
@@ -1671,7 +1828,7 @@ Utilitza  <code>upper(), lower(), capitalize() i title()</code>.</p>
 
 <div class="activitat">
   <strong>Activitat 15 </strong>
-<p> Demana una cadena de text i indica si:  <br>ç
+<p> Demana una cadena de text i indica si:  <br>
     • Conté únicament lletres. <br> 
     • Conté únicament dígits.  <br>
     • Conté lletres i números. <br> 
@@ -1703,7 +1860,7 @@ Utilitza <code>random.randint()</code></p>
 - Si té menys de 8 caràcters. (len())  <br>
 - Si està formada només per lletres (isalpha()).  <br>
 - Si està formada només per números (isdigit()).  <br>
-- Si combina lletres i números (isalnum()).</p>   
+- Si conté lletres i/o números (isalnum()).</p>   
 </div>
 
 
@@ -1712,6 +1869,156 @@ Utilitza <code>random.randint()</code></p>
 <p> Generar un número amb random.randint() entre 1 i 20. <br>
 Utilitzar while i if/elif per indicar si el número introduït és més gran o més menut fins que encerte. <br>
 Utilitza <code>random.randint()</code>.</p>  
+</div>
+
+<hr>  <hr>
+<h3>Funcions personalitzades / definides per l'usuari</h3>
+
+<div class="activitat">
+  <strong>Activitat 20 </strong>
+<p> Crea una funció <code>'mostrar_menu()'</code>  que mostre el menú següent <br>
+<pre><code>1. Consultar saldo
+2. Ingressar diners
+3. Traure diners
+4. Eixir </code></pre>    
+Crida la funció abans de mostrar un missatge indicant que l'usuari ha de triar una opció. <br>
+Demana una opció  (amb <code>input</code> ) <br>
+Controla els possibles errors amb <code>try</code>  </p>  
+</div>
+
+<div class="activitat">
+  <strong>Activitat 21 </strong>
+<p> Crea una funció <code>'celsius_a_fahrenheit(celsius)'</code>  que reba una temperatura en graus Celsius i retorne la temperatura equivalent en Fahrenheit. <br>
+<pre><code>La fórmula és  
+F = C x 1.8 + 32   </code></pre> 
+Demana una temperatura en celsius  (amb <code>input</code> ) <br>
+Controla els possibles errors amb <code>try</code>   <br>
+Crida la funció per comprovar que funciona <br>  
+Mostra el resultat amb quatre decimals </p>  
+</div>
+
+<div class="activitat">
+  <strong>Activitat 22 </strong>
+<p> Crea una funció  <code>'calcular_preu_iva(preu)'</code>  que reba el preu d'un producte sense IVA i retorne el preu final aplicant un IVA del 21 %. <br>
+Mostra el resultat amb dos decimals.<br> 
+Demana un preu (amb <code>input</code> ) <br>
+Controla els possibles errors amb <code>try</code> <br>
+Crida la funció per comprovar que funciona  </p>
+<p>Variació (funcions que retornes més d'un valor): Fes que retorne 'dos' valors. El preu final i la part corresponent al iva <br>
+Arreplega els valors en dos variables simultaniament</p>  
+</div>
+
+<div class="activitat">
+  <strong>Activitat 23 </strong>
+<p> Crea una funció <code>'es_parell(numero)'</code>  que retorne True si el nombre és parell i False en cas contrari. <br>
+Demana un número  (amb <code>input</code> ) <br>
+Controla els possibles errors amb <code>try</code>    <br>
+Després, utilitza el resultat de la funció per mostrar un missatge indicant si el nombre és parell o imparell. <br>    
+Des del programa principal, utilitza un <code>if</code> per comprovar que funciona <br>  
+Des del programa principal, utilitza una <code>'variable'</code> per comprovar que funciona <br>  </p>  
+</div>
+
+<div class="activitat">
+  <strong>Activitat 24 </strong>
+<p> Crea una funció <code>'preu_entrada(edat)'</code>  amb les condicions següents: <br>
+<pre>- Menors de 12 anys: 5 €.
+- Entre 12 i 17 anys: 6 €.
+- 18 anys o més: 8 €.
+- més de 65 anys: 5 €.  </pre> 
+Des del programa principal, comprova que funciona: La funció ha de retornar el preu corresponent.<br> 
+Demana una 'edat'  (amb <code>input</code> ) <br>
+Controla els possibles errors amb <code>try</code> </p>  <br>
+Crida a la funció per dir el preu de la entrada.
+</div>
+
+
+<div class="activitat">
+  <strong>Activitat 25 </strong>
+<p> Crea una funció <code>'qualificacio(nota)'</code>  que retorne:<br>
+<pre>- Menys de 5: «Insuficient».
+- De 5 a menys de 6: «Suficient».
+- De 6 a menys de 7: «Bé».
+- De 7 a menys de 9: «Notable».
+- De 9 a 10: «Excel·lent».</pre> 
+El programa principal ha de demanar una nota i mostrar la qualificació retornada.<br> 
+Controla els possibles errors amb <code>try</code> </p>  
+</div>
+
+<div class="activitat">
+  <strong>Activitat 26 </strong>
+<p> Crea una funció amb un paràmetre opcional <code>'saludar(nom="colegui")'</code>  que mostre una salutació.<br>
+    Mostra diferència entre pasar un nom com a paràmetre a la funció i no passar-lo <br>
+<pre>saludar()
+saludar('Jose')
+</pre>  </p>  
+</div>
+
+<div class="activitat">
+  <strong>Activitat 27 </strong>
+<p>Variables locals: Observa el codi següent
+<pre>def mostrar():
+    missatge = "Hola!"
+    print(missatge)
+
+mostrar()
+print(missatge)  </pre>
+Respon: <br>
+1. Què mostra la primera crida a print() a través de mostrar() ? <br>
+2. Què ocorre en executar la segona? <br>
+3. Per què ocorre això?  </p>  
+</div>
+
+<div class="activitat">
+  <strong>Activitat 28 </strong>
+<p>Variables globals: Observa el codi següent
+<pre>nom = "Anna"
+
+def mostrar_nom():
+    print(nom)
+
+mostrar_nom() </pre>
+Respon: <br>
+1. Quin valor mostra el programa? <br>
+2. Per què la funció pot accedir a la variable nom si està definida fora d'ella? </p>  
+</div>
+
+<div class="activitat">
+  <strong>Activitat 29 </strong>
+<p>Variable local o global? Analitza el codi següent i indica què mostrarà cada print(). 
+<pre>numero = 10
+
+def modificar():
+    numero = 20
+    print(numero)
+
+modificar()
+print(numero)
+ </pre>
+Després, explica per què els dos resultats són diferents.  </p>  
+</div>
+
+
+<div class="activitat">
+  <strong>Activitat 30 </strong>
+<p>Modificar una variable global. <br>
+Modifica l'exercici anterior perquè la funció modificar() canvie realment el valor de la variable global. <br>
+Utilitza la paraula clau  <code>global</code>.   <br>
+Comprova el resultat abans i després de cridar la funció. </p>  
+</div>
+
+<div class="activitat">
+  <strong>Activitat 31 </strong>
+<p>Assignar una funció a una variable. <br>
+
+<pre>def saludar():
+    print("Hola! Benvingut al programa")
+
+f = saludar
+g = f
+
+f()
+g()</pre>
+Pregunta: Per què escrivim f = saludar i no f = saludar()? Quina diferència hi ha entre les dos instruccions? </p>
 </div>
 
 
@@ -1736,7 +2043,7 @@ Hola_mon_1234
 s3='1234'   # Un string que conté un número
 l3=list(s3)
 print(s3)
-['1', '2', '3', '4' ]   # son caràcters
+['1', '2', '3', '4' ]   # son caràcters   
 </pre>
 
 <pre># Convertir un string de paraules separades per espais 
@@ -1745,10 +2052,17 @@ s4 = 'Hola ke ase, como estas? 123'
 l4 = s4.split()
 print(l4)
 ['Hola', 'ke', 'ase,', 'como', 'estas?', '123']
-   # Compte!, és una llista de strings, el '123' es un string
-
-
+   # Compte!, és una llista de strings, el '123' es un string   
 </pre>
+
+<pre># Escollir aleatoriament un element d'una llista
+paraula = random.choice(paraules)   
+</pre>
+
+<pre># Barrejar elements d'una llista
+random.shuffle(nombres)   # modifica la llista original (in-place) i no retorna una nova llista. Per tant, no s'ha d'assignar el resultat a la variable:
+</pre>
+<!-- nombres = random.shuffle(nombres)  # Incorrecte!   En este cas, nombres passaria a tindre el valor None.  -->
 
 </section>
 
@@ -1758,7 +2072,7 @@ print(l4)
       <hr><h2>Comprova el teu progrés...</h2>
     <div id="progress-container">
     <div id="progress-bar"></div>  </div>
-    <!-- <div id="percentatge-text">0%</div>  -->
+    <div id="percentatge-text"></div>  
 
     <div class="quiz-container">
         <strong><div id="pregunta-text"></div> </strong>
@@ -1766,11 +2080,11 @@ print(l4)
         </div>
 
         <p id="feedback"></p>
-        <button onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
+        <button id="btn-pista" onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
         <button id="btn-seguent" onclick="seguentPregunta()">      ➕ Següent pregunta </button>
-        <button onclick="carregarPreguntes('RA3')">🔁 Reiniciar</button>
+        <button id="btn-reiniciar" onclick="carregarPreguntes('RA3_F')">🔁 Reiniciar</button>
         <p id="pista"></p>
-         
+          
    </section>
 
 </main>
@@ -1779,7 +2093,7 @@ print(l4)
 
 <script>
   // Executar en carregar la pàgina
-  window.onload = carregarPreguntes('RA3');
+  window.onload = carregarPreguntes('RA3_F');
 
 
 

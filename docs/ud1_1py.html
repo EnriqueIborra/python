@@ -416,7 +416,44 @@ pipreqs /ruta/al/teu/projecte
 
  <section id="depuracion">
   <h1>8. Depuració</h1>
-  <p>La depuració és el procés de trobar i solucionar errors en el codi font de qualsevol programari.</p>
+   <p>Abans de vore el procés de depuració, cal tindre clara la diferencia entre <strong>errors de sintàxi</strong> i <strong>errors de execució</strong>.</p>
+
+  <p><strong>Errors de sintaxi</strong>: Es produeixen quan el codi no compleix les regles de sintaxi de Python. 
+    Python no pot interpretar correctament el programa, per tant, no pot començar a executar-lo. </p> 
+  <p>Exemples: Parèntesis, cometes o claudàtors sense tancar. Oblidar : en un if, for, while, def, etc.
+Estructures escrites incorrectament. Paraules clau o expressions mal formades, mala indentació ... </p>
+<p> <strong> &nbsp;&nbsp; ➜ Python no entén el que has escrit.</strong> I no pot començar a executar el programa (el codi del programa)</p>
+<p>  <strong>Errors d'execució</strong>
+El programa sí té una sintaxi correcta i comença a executar-se, però en arribar a una determinada instrucció es produeix un problema
+ (i el procés es para abans d'acabar les tasques que estaven programades).</p>
+<p><strong> &nbsp;&nbsp; ➜ Python entén el que has escrit</strong>, però alguna cosa falla mentre ho està executant.</p>
+
+  <p>En Python, un depurador (debugger) s'utilitza quan volem analitzar l'execució d'un programa pas a pas per localitzar
+     i corregir errors ocorreguts durant l'execució del programa.</p>
+
+   <h2>Quan s'utilitza?</h2>
+    <ul> Principalment quan el programa
+      <li>No dona el resultat esperat, però no hi ha cap error de sintaxi.</li>
+      <li>Té un error de lògica difícil de detectar.</li>
+      <li>Presenta valors incorrectes en determinades situacions.</li>
+      <li>Es comporta de manera inesperada dins de bucles o condicions.</li>
+      <li>Té problemes relacionats amb funcions, classes o diferents parts del programa.</li>
+      <li>Es produeix una excepció i volem saber on i per què s'ha produït.</li>
+    </ul>
+
+    <h2> Què permet fer?</h2>
+
+    <ul> Un depurador permet, entre altres coses
+      <li>Posar punts d'interrupció (breakpoints).</li>
+      <li>Executar el programa línia per línia.</li>
+      <li>Consultar el valor de les variables en cada moment.</li>
+      <li>Entrar dins d'una funció o executar-la sense entrar-hi.</li>
+      <li>Veure la pila de crides (call stack).</li>
+      <li>Analitzar l'estat del programa just abans que es produïsca un error.</li>
+    </ul>
+  <p>Per a un error senzill com un NameError o un SyntaxError, el missatge d'error i el traceback solen ser suficients. 
+    El depurador és especialment útil quan el programa funciona però no funciona com esperàvem.</p>
+
   <p>Per depurar el teu codi Python, pots utilitzar eines com <code>pdb</code>, que és el depurador integrat en Python. Només has d’incloure la línia:
     <code> import pdb; pdb.set_trace() </code> al teu codi per començar a depurar.</p>
    <p>També podràs utilitazar el depurador (debugger) integrat en VSCode, més visual i intuïtiu</p> 
@@ -695,14 +732,14 @@ ventana.mainloop()     </pre>
 
   <h2>Python Shell (Intèrpret Interactiu)</h2>
   <p>El Python Shell és el mode interactiu bàsic de Python. Quan instal·les Python, aquest ve amb un entorn de consola interactiva que et permet executar codi Python línia a línia i obtindre resultats immediats.</p>
-  <p>També conegut com a REPL. són les sigles de:</p>
-<pre>Read (llig el que escrius)
+  <p>També conegut com a <strong>REPL</strong>. són les sigles de:</p>
+<pre>Read     (llig el que escrius)
 Evaluate (ho interpreta i ho executa)
-Print (mostra el resultat)
-Loop (torna a esperar una nova ordre)</pre>
+Print    (mostra el resultat)
+Loop     (torna a esperar una nova ordre)</pre>
+<pre>Altres entorns REPL: IDLE, IPython, Jupyter Notebook</pre>
   
   <h3>Com utilitzar el Python Shell (o REPL):</h3>
-
   <ul>
       <li><strong>Obrir el Shell:</strong><br>
           A la terminal o línia d'ordres (cmd o PowerShell en Windows), simplement escriu:<br>
@@ -777,7 +814,7 @@ SyntaxError: unexpected indent                  </pre>
     <p><strong>IDLE</strong> (Entorn de Desenvolupament Integrat per a Python) és un entorn gràfic de desenvolupament elemental que permet editar i executar programes en Python.
     </p>
 
-    <p>IDLE també és un entorn interactiu en què es poden executar instruccions soltes de Python.</p>
+    <p>IDLE també és un entorn interactiu en què es poden executar instruccions soltes de Python. (REPL)</p>
 
     <p>En <strong>Windows</strong>, IDLE es distribueix juntament amb l'intèrpret de Python. És a dir, quan instal·les Python en Windows, també s’instal·la IDLE automàticament.</p>
 
@@ -836,11 +873,10 @@ print("La suma de", a, "i", b, "és:", suma)          </pre>
 $ ./exemple.py          </pre>
     
     <!-- Aclariment: chmod +x fa que el fitxer siga executable com un script de shell -->
-    <h2>IPython: Un Shell Interactiu Millorat</h2>
 
-    <p>
-        <strong>IPython</strong> és una versió millorada del Python Shell que proporciona funcionalitats addicionals com l'autocompletat, documentació en línia, historial d’ordres i més.
-    </p>
+    <h2>IPython: Un Shell Interactiu Millorat</h2>
+    <p>         <strong>IPython</strong> és una versió millorada del Python Shell  que proporciona funcionalitats 
+        addicionals com l'autocompletat, documentació en línia, historial d’ordres i més.    </p>
 
     <h3>Instal·lació d’IPython:</h3>
     <p>
@@ -885,7 +921,8 @@ In [1]:                  </pre>
   </ul>
   <h2>Jupyter Notebooks</h2>
 
-  <p><strong>Jupyter Notebooks</strong> és una eina web interactiva que et permet escriure codi Python, text i equacions en un mateix document. És ideal per a l’exploració de dades, l’anàlisi i l’experimentació.</p>
+  <p><strong>Jupyter Notebooks</strong> és una eina web interactiva que et permet escriure codi Python, text 
+    i equacions en un mateix document. És ideal per a l’exploració de dades, l’anàlisi i l’experimentació.</p>
 
   <h3>Instal·lació de Jupyter Notebooks:</h3>
   <p>Si no tens Jupyter instal·lat, pots fer-ho utilitzant pip:  </p>
@@ -1045,7 +1082,7 @@ Instal·la IDLE per a Linux
       <hr><h2>Comprova el teu progrés...</h2>
     <div id="progress-container">
     <div id="progress-bar"></div>  </div>
-    <!-- <div id="percentatge-text">0%</div>  -->
+    <div id="percentatge-text"></div> 
 
     <div class="quiz-container">
         <h4 id="pregunta-text"></h4>
@@ -1053,9 +1090,9 @@ Instal·la IDLE per a Linux
         </div>
 
         <p id="feedback"></p>
-        <button onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
+        <button id="btn-pista" onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
         <button id="btn-seguent" onclick="seguentPregunta()">      ➕ Següent pregunta </button>
-        <button onclick="carregarPreguntes('RA1_2')">🔁 Reiniciar</button>
+        <button id="btn-reiniciar" onclick="carregarPreguntes('RA1_2')">🔁 Reiniciar</button>
         <p id="pista"></p>
          
    </section>

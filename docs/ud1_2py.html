@@ -390,17 +390,17 @@ pdb.set_trace()</code></pre>
   <li>El seu valor <strong>pot modificar-se</strong> al llarg del temps que dure el procés.</li>
 </ul>
 
-    <p>  Per a començar a utilitzar Python, és més recomanable utilitzar Python des del Shell o IPython (o IDLE en Windows), per la seva ràpida resposta a comandes senzilles.
-    </p>
+    <p>  Per a començar a utilitzar Python, és més recomanable utilitzar Python des del Shell (o REPL) o IPython (o IDLE en Windows), per la seva ràpida resposta a comandes senzilles.     </p>
 
-    <p>  <strong>En Python</strong>, no és necessari declarar el tipus d'una variable. Python el dedueix automàticament. Les variables es creen quan es realitza la seva primera assignació.   </p>
+   <hr> <p>  <strong>En Python</strong>, no és necessari declarar el tipus d'una variable. Python el dedueix automàticament. Les variables es creen quan es realitza la seva primera assignació.   </p>
      <p class="tips">—Entra a Python i practica—</p>   
-  <p>Utilitza python des d'una terminal/cmd, o IDLE</p>   
+  <p>Utilitza python des d'una REPL en terminal/cmd, o IDLE</p>   
    <pre><code>==> Exemple des de cmd, s'obri un cmd i s'executa l'ordre  python
 C:\Users\enrique>python
 Python 3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)] on win32
 Type "help", "copyright", "credits" or "license" for more information.
 >>>    </code></pre>
+<pre><code>python en Windows ,  python3 en Linux !!</code></pre>
    <p>o s'executa la utilitat IDLE </p>
    <img src="imgs/idle.png" alt="eina idle"  width="90%">
 <pre>>>> X=10     #assigna el valor numèric 10 a la variable X
@@ -412,7 +412,14 @@ Traceback (most recent call last):
     x
 NameError: name 'x' is not defined
 !! Alerta spoiler, en python  x i X  no són la mateixa varialble !!
+   ==>  Python és un llenguatge   <strong>case-sensitive</strong>
 </pre>
+
+ <ul> <strong>Això també s'aplica a:</strong>
+   <li>Variables:  nom ≠ Nom ≠ NOM</li>
+   <li>Funcions: print() ≠ Print()</li>
+   <li>Paraules reservades: if ≠ If</li>
+ </ul>
 
    <pre># Practica !!
 x = 10             # Número enter (integer)
@@ -463,7 +470,7 @@ del a           </pre>
         i no poden començar amb un número.     </p>
     <p>    A partir de Python 3, també es poden utilitzar lletres internacionals, com ara <code>α</code>, <code>β</code>, <code>ñ</code>, <code>é</code>, <code>π</code>, <code>变</code>, etc.     </p>
     <p>         <strong>Els noms de variables no poden ser paraules reservades de Python.</strong> És a dir, no es poden utilitzar paraules clau del llenguatge com a noms de variables. Per exemple, no es pot usar <code>else</code> com a nom de variable.     </p>
-     <p>   <strong>Prova d'equivocar-te intencionadament i familiaritza't amb els errors que transmet Python:</strong>    </p>
+     <p class="tips"> => Prova d'equivocar-te intencionadament i familiaritza't amb els errors que transmet Python:   </p>
 
     <pre>
 >>> else = 9
@@ -1014,6 +1021,10 @@ del(x) # La variable <code>x</code> ja no existeix en memòria    </code></pre>
 5 > 10    # False (major que)
 5 <= 10   # True (menor o igual que)
 5 >= 10   # False (major o igual que)       </code></pre>
+    <p class="alert">En Python, l'operador == i l'operador = no fan el mateix. Molt de compte als programadors iniciats  <br>
+     <code> = </code> és l'oerador d'assignació. Serveix per canviar el valor d'una variable <br>
+    <code> == </code>  és l'operador de comparació. Serveix per esbrinar si una expressió és igual a altra (o no) </p>    
+
     <p class="alert">En Python, l'operador <> era usat com a operador de desigualtat (com !=) en versions antigues de Python (com Python 2).
     L'ús de <> ja no és vàlid i donarà un error de sintaxi. Per comparar desigualtats, s'utilitza només <code>!=</code></p>
   
@@ -1470,7 +1481,7 @@ neteja()   # Esta instrucció es posarà
       <hr><h2>Comprova el teu progrés...</h2>
     <div id="progress-container">
     <div id="progress-bar"></div>  </div>
-    <!-- <div id="percentatge-text">0%</div>  -->
+    <div id="percentatge-text"></div> 
 
     <div class="quiz-container">
         <strong><div id="pregunta-text"></div> </strong>
@@ -1478,9 +1489,9 @@ neteja()   # Esta instrucció es posarà
         </div>
 
         <p id="feedback"></p>
-        <button onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
+        <button id="btn-pista" onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
         <button id="btn-seguent" onclick="seguentPregunta()">      ➕ Següent pregunta </button>
-        <button onclick="carregarPreguntes('RA1_3')">🔁 Reiniciar</button>
+        <button id="btn-reiniciar"onclick="carregarPreguntes('RA1_3')">🔁 Reiniciar</button>
         <p id="pista"></p>
          
    </section>
