@@ -55,16 +55,30 @@
     top: 0;
   }
 
-  /* les fulles de repas  i de seguretat canvia el color, perquè és un nivell més */
+ main {
+    margin-left: 280px;
+    padding: 100px 40px 40px;
+  }
+
+  section {
+    background: white;
+    margin-bottom: 40px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+    scroll-margin-top: 100px; /* Ajusta aquest valor segons l'alçada del teu header */
+  }
+
+  /* les fulles de repas  i de seguretat canvia el color, perquè és un nivell més /
   .repas {
     background: linear-gradient(180deg, #399c5f, #50d889);
     color: white;
   }
-/* les fulles de repas  i de seguretat canvia el color, perquè és un nivell més */
+/* les fulles de repas  i de seguretat canvia el color, perquè és un nivell més /
   .segu {
     background: linear-gradient(180deg, #8f3636, #d65858);
     color: white;
-  }
+  }  */
 
   nav h2 {
     font-size: 18px;
@@ -84,20 +98,6 @@
   nav a:hover {
     background: rgba(255, 255, 255, 0.2);
     transform: translateX(5px);
-  }
-
-  main {
-    margin-left: 280px;
-    padding: 100px 40px 40px;
-  }
-
-  section {
-    background: white;
-    margin-bottom: 40px;
-    padding: 30px;
-    border-radius: 16px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
-    scroll-margin-top: 100px; /* Ajusta aquest valor segons l'alçada del teu header */
   }
 
   h1 {
@@ -140,9 +140,7 @@
   margin-bottom: 10px;
 }
 
-.pre-container {
-  position: relative;
-}
+
 
 .code-type{
   position: absolute;
@@ -178,14 +176,15 @@
 
 
 /* Estils per als elements de codi */
+.pre-container {
+  position: relative;
+}
+
 pre {
   background: #f7f9fc;
   border-radius: 8px;
   overflow-x: auto;
   font-family: 'Courier New', monospace;
-}
-
-pre {
   background-color: #f4f4f4;
   padding: 10px;
   border-radius: 8px;
@@ -198,6 +197,7 @@ pre {
   padding-top: 27px;
 }
 
+/*       Estil taules*/
 table {
   border-collapse: collapse;
   width: 100%;
@@ -212,44 +212,19 @@ th {
   background-color: #e0e0ff;
 }
 
-table {
-  border-collapse: collapse;
-  width: 100%;
-  margin-top: 1em;
-}
-th, td {
-  border: 1px solid #ccc;
-  padding: 0.5em;
-  text-align: left;
-}
-th {
-  background-color: #e0e0ff;
-}
-
-.imatge-dreta {
-  float: right;
-  margin-left: 15px;
-  margin-bottom: 10px;
-}
-
-.imatge-esquerra {
-  float: left;
-  margin-right: 15px;
-  margin-bottom: 10px;
-}
-
-.activitat, .alert, .tips { position:relative;
+/*       Cuadros colors informatius*/
+.activitat, .activitat2, .alert, .tips, .info { position:relative;
     margin:30px 0;
     padding:22px 25px;
     border-left:6px solid;
     border-radius:12px;
     box-shadow:var(--shadow);
+    padding: 10px;
 }
 
 .alert {
   background: #f9dcce;
   border-left: 6px solid #f39c12;
-  padding: 10px;
 }
 body.dark-mode .alert {
   background: #c29473;
@@ -257,17 +232,15 @@ body.dark-mode .alert {
 .tips {
   background: #d2f8e1;
   border-left: 6px solid #27ae60;
-  padding: 10px;
 }
 body.dark-mode .tips {
   background: #84b196;
   border-left: 6px solid #27ae60;
 }
 
-.activitat {
+.activitat, .activitat2 {
   background: #fde2e2;
   border-left: 6px solid #d32f2f;
-  padding: 10px;
 }
 
 body.dark-mode .activitat {
@@ -275,7 +248,16 @@ body.dark-mode .activitat {
   border-left: 6px solid #ef5350;
 }
 
-.activitat::before,  .tips::before, .alert::before
+.info {
+  background: #dceeff;
+  border-left: 6px solid #2196f3;
+}
+body.dark-mode .info {
+  background: #244663;
+  border-left-color: #64b5f6;
+}
+
+.activitat::before,  .tips::before, .alert::before, .info::before
 {  position:absolute;
     top:18px;
     right:20px;
@@ -283,9 +265,19 @@ body.dark-mode .activitat {
     opacity:.18;
 }
 
-.activitat::before{      content:"🛠️";
-}
+.activitat::before{ content:"🛠️";  }
+.tips::before {     content: "💡"; }
+.alert::before {     content: "⚠️"; }
+.info::before {     content: "ℹ️"  }
 
+
+/*aplica estils als elements HTML <details> i <summary>, 
+que s'utilitzen conjuntament per crear contingut desplegable sense necessitat de JavaScript.*/
+summary {
+  background-color: #adf5a2;
+  cursor: pointer;
+  font-weight: bold;
+}
 details[open] {
   background-color: #adf5a2;
   margin-bottom: 8px;
@@ -294,11 +286,6 @@ details[open] {
   border-radius: 6px;
 }
 
-summary {
-  background-color: #adf5a2;
-  cursor: pointer;
-  font-weight: bold;
-}
 
 /* Per a RA*/
   .ras { 
@@ -321,6 +308,12 @@ summary {
             width: 100%;
             text-align: center;
         }
+
+.quiz-container #pregunta-text pre { text-align:left ; }
+
+ body.dark-mode .quiz-container  {
+            background: rgb(51, 41, 80); }
+
 .options {
     display: flex;
     flex-direction: column;
@@ -339,7 +332,9 @@ button {
 button:hover {
     background-color: #e2e2e2;
 }
-.quiz-container #pregunta-text pre { text-align:left ; }
+
+ body.dark-mode button  {
+            background: rgb(122, 130, 167); }
 
 #pista{  opacity: 0.5; }
 #feedback {
@@ -350,11 +345,6 @@ button:hover {
 .correct { color: #2ecc71; }
 .incorrect { color: #e74c3c; }
 
- body.dark-mode .quiz-container  {
-            background: rgb(51, 41, 80); }
- body.dark-mode button  {
-            background: rgb(122, 130, 167); }
-
 #progress-container {
     width: 100%;
     background: #e9ecef;
@@ -363,15 +353,39 @@ button:hover {
     margin-bottom: 15px;
 }
 
+body.dark-mode #progress-container { background: #17283b;}
+
 #progress-bar {
+    height: 100%;
     height: 20px;
     width: 0%;
     background: #007bff;   /*#007bff;*/
+   /* background-color: #4CAF50; */
+    color: white;
+    text-align: center;
+    line-height: 20px;
+    font-weight: bold;
+    font-size: 12px;
+    white-space: nowrap;
     transition: width 0.3s ease;
 }
-
-body.dark-mode #progress-container { background: #17283b;}
 
  /* fi  test final unitat*/
 
  
+
+ /* codi per autonumerar activitats*/
+ body {
+    counter-reset: activitat;
+}
+
+.activitat2 {
+    counter-increment: activitat;
+}
+
+.activitat2::before {
+    content: "Activitat " counter(activitat);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 10px;
+}

@@ -34,6 +34,7 @@
   <a href="#intercanvidades">Llenguatges d’intercanvi de dades</a>
   <a href="#tads">TADs</a>
   <a href="#exercicis">Exercicis</a>
+  <a href="#altres-recursos">Altres Recursos</a>  
 </nav>
 
 <main>
@@ -128,7 +129,7 @@ b = a        </pre>
           <li>Es poden niar. (un element de la llista, pot ser una altra llista)</li>
       </ul>
       <div class="activitat"> Dir que les llistes de Python són ordenades significa que mantenen l'ordre d'inserció dels seus elements.
-        (Una altra cosa és dir que els elements estan ordenats (segons algun criteri, com p.e. alfabeticament, o numericament...).       </div>
+        (Una altra cosa és dir que els elements estan ordenats (segons algun criteri, com p.e. alfabeticament, o numericament...)).       </div>
       
       <ol> <strong>Això implica</strong>
         <li>Ordre d'Inserció Fixe: L'ordre en què afegiu els elements a una llista és l'ordre en què es guarden. 
@@ -152,7 +153,7 @@ b = a        </pre>
   llista1.extend([7, 8, 9])   # Afegix els elements de la lista , u per u
   fruites.remove("cirera")    # Esborra l'element amb valor "cirera", si hi ha més d'u, sols esborra el primer.
                               # Si no hi cap element, tornarà error =>  ValueError: 
-  llista1.clear()             # equivalent a    llista1=[]
+  llista1.clear()             # llista1 deu existir. equivalent a    llista1=[]
   print(fruites)    print(*fruites)    print(*fruites, sep=' -> ')   # Tres formes d'imprimir una llista
   llista1[0] = 24    llista1[1] = 46   
   llista1[-1] = 33    llista1[-2] = 57    # Modificació de valors d'una llista 
@@ -178,8 +179,8 @@ b = a        </pre>
       <pre>
 for e in llista: print(e)    # e serà un element de la llista en cada iteració
                              # e pot ser de qualsevol tipus, inclòs llista (llista niada)
-
-for i in range(len(llista)):
+l = len(llista)
+for i in range(l):
         print(llista[i])     #  i serà un numero de 0 a len(llista)  , llista(i) serà l'element
         llista[i]=None       #  A més a més, d'esta forma es pot modificar el valor d'un element !!!
 
@@ -314,7 +315,9 @@ new_list       ->  [[1, 2], [4, 6]]
 print(max(notes))       # els elements deuen ser comparables entre ells
 print(min(notes))
 print(len(notes))   #Quants elements té la llista</pre>
-<p><code>max, min, sum i len </code> també es poden aplicar a tuples, sets i dicts</p>
+<p><code>max, min, sum i len </code> no són funcions exclusives de les llistes. 
+Són funcions que poden treballar amb diferents tipus de col·leccions, (tuples, sets i dicts, ..)
+sempre que les dades siguen compatibles amb l'operació.</p>
 
 <h2>2. Buscar</h2>
 <p>Podem comprovar si un element existeix en una col·lecció: (amb <code>in</code> )</p>
@@ -322,8 +325,8 @@ print(len(notes))   #Quants elements té la llista</pre>
     print("La nota 10 existeix")
 else:
     print("La nota 10 NO existeix")</pre>
-<p><p><code>in</code> també es pot aplicar a tuples, sets i dicts</p></p>
-<p>També podem buscar un element concret: amb <code>index(element)</code></p>
+<p>L'operador <code>in</code> es pot aplicar a tuples, sets , dicts,  i també en strings !!</p>
+<p>Per buscar la posició d'un element concret es pot utilitzar el mètode <code>index(element)</code></p>
 <pre>posicio = notes.index(9)
 print(posicio)</pre>
 <p><strong> ==> Important</strong>: si l'element no existeix, index() provoca un error ValueError:</p>
@@ -331,6 +334,8 @@ print(posicio)</pre>
 <p>I pot ser que un element estiga més d'una vegada en la llista, i per saber quantes vegades està (amb <code>count(element)</code>  )...</p>
 <pre>quantitat = notes.count(4)   #  Quantes aparicions té l'element "4"
 print(quantitat)</pre>
+<p class="alert">Programació defensiva: <code><br>if notes.count(4)>=0: <br>
+&ensp;    pos = notes.index(4)  </code></p>
 <p>També es pot fer servir  .index() amb un paràmetre que indique, a partir de quin element buscar..</p>
 <pre>posicio2 = notes.index(4,2)</pre>
 
@@ -616,7 +621,7 @@ conjunt.update("abc")          # cadena</pre>
   
   dic["nova_clau"] = "nou_valor"      # Afegir una nova clau
   dic["clau1"] = "valor_actualitzat"  # Modificar el valor d'una clau existent
-  valor = dic["clau1"]  # Accedir a un valor (error si no existeix)
+  valor = dic["clau1"]  # Accedir a un valor (error si no existeix =>  KeyError)
   valor = dic.get("clau1", "per defecte")  # Evita errors si no existeix
   
   del dic["clau1"]  # Eliminar una clau
@@ -753,6 +758,8 @@ print(operacions["resta"](10, 5))  # Imprimeix 5        </pre>
         <li><strong>Funcions matemàtiques optimitzades</strong> per fer operacions ràpides i vectoritzades.</li>
         <li><strong>Eines per manipulació de dades</strong>, àlgebra lineal, transformades de Fourier, generació de nombres aleatoris, etc.</li>
     </ol>
+    <p>NumPy no substitueix les llistes de Python. Les llistes continuen sent molt útils quan necessitem una estructura general
+         i heterogènia; NumPy és especialment interessant quan treballem amb dades numèriques homogènies i operacions matemàtiques.</p>
 
     <h2>Instal·lació</h2>
     <p>Si no tens instal·lat NumPy, pots fer-ho amb la següent comanda:</p>
@@ -785,6 +792,11 @@ print("Matriu:\n", matriu)</code></pre>
         <li>Els arrays poden ser d'una sola dimensió (com una llista) o multidimensionals (com una matriu o tensor).</li>
         <li>Les operacions amb arrays són molt més eficients que amb llistes, especialment en càlculs matemàtics o estadístics.</li>
     </ul>
+
+  <pre><code>print(matriu.shape)    # (3,2)  diu la grandaria
+print(matriu.ndim)     # 2 , diu les dimensions
+print(matriu.size)     # 9,  diu quants elements     </code></pre>  
+
     <hr>
 
     <h1>Vectorització amb NumPy</h1>
@@ -795,8 +807,16 @@ print("Matriu:\n", matriu)</code></pre>
     <pre><code># Operacions matemàtiques amb arrays
 a = np.array([1, 2, 3])
 b = np.array([4, 5, 6])
-print("Suma:", a + b)  # [5 7 9]
-print("Producte escalar:", a * 2)  # [2 4 6]</code></pre>
+#  operacions element a element
+print("Suma:", a + b)  # [5 7 9]   => també es pon fer:  -  *  /
+print("Producte escalar:", a * 2)  # [2 4 6]  => també es pot fer +, -,  /, %,  i ** (potència)
+# Comparacions
+print(b>=5)   # [False True True]   #  també:  == != &lt;  >  >=  &lt;=
+# funcions matemàtiques
+print("arrel ", np.sqrt(a))   #  també  np.abs(a), np.exp(a), np.log(a), np.log10(a), np.sin(a),np.cos(a),np.tan(a) 
+# funcions de resum/estadística
+print("arrel ", np.sum(a))   #  també  mean()  max()  min()  std()  var()
+print("Producte matricial ", a @ b )    </code></pre>
 
     <h2>Estalvi de memòria</h2>
     <p>NumPy emmagatzema les dades en un tipus homogeni (tots els elements són del mateix tipus), la qual cosa fa que siga més eficient en ús de memòria que les llistes tradicionals de Python.</p>
@@ -809,6 +829,12 @@ print("Mida de la llista:", sys.getsizeof(1) * len(llista))
 
 arrel = np.arange(1000)
 print("Mida de l'array NumPy:", arrel.nbytes)</code></pre>
+
+<h2>Filtres</h2>
+<pre>notes = np.array([4, 7, 3, 9, 6, 2, 8])
+print(notes[notes >= 5])
+[7 9 6 8]    
+</pre>
 
     <h2>Funcions útils</h2>
     <p>NumPy inclou moltes funcions predefinides per a càlculs matemàtics:</p>
@@ -999,6 +1025,7 @@ else:
     <ul>
         <li>Gestió de <strong>timestamps</strong> (segons des de l'Epoch, 1 de gener de 1970).</li>
         <li>Realitzar pauses en l'execució del programa.</li>
+        <li>Mesurar intervals</li>
     </ul>
 
     <h3>Exemple bàsic:</h3>
@@ -1009,7 +1036,21 @@ time.sleep(2)
 
 # Obtenir el timestamp actual
 timestamp = time.time()
-print("Timestamp actual:", timestamp)</code></pre>
+print("Timestamp actual:", timestamp)
+
+# Mesurar el temps d'execució
+inici = time.time()
+
+# Codi que volem mesurar
+time.sleep(3)
+
+final = time.time()
+
+# Calcular el temps transcorregut
+temps = final - inici
+
+print("Temps transcorregut:", temps, "segons")  </code></pre>
+
 <p>Un timestamp és un número que representa un moment exacte en el temps. Concretament, en Python (i en molts sistemes):
  és el nombre de segons que han passat des del 1 de gener de 1970 a les 00:00:00 (UTC) (això s’anomena Unix Epoch).</p>
  <h4>Convertir timestamp a data llegible</h4>
@@ -1027,23 +1068,45 @@ timestamp = dt.timestamp()
 print(timestamp)   </pre>
 
 
-    <h2>Mòdul <code>calendar</code></h2>
-    <p>Aquest mòdul és útil per treballar amb calendaris i verificar propietats de dates (com dies de la setmana, anys bessis, etc.).</p>
+  <hr>  <h2>Mòdul <code>calendar</code></h2>
+    <p>Aquest mòdul és útil per treballar amb calendaris i verificar propietats de dates (com dies de la setmana, anys de traspàs, etc.).</p>
     <h3>Característiques principals:</h3>
     <ul>
         <li>Generar calendaris en text o HTML.</li>
-        <li>Verificar si un any és bisiest.</li>
+        <li>Verificar si un any és de traspàs.</li>
         <li>Obtenir el primer dia de la setmana i el nombre de dies en un mes.</li>
     </ul>
 
     <h3>Exemple bàsic:</h3>
     <pre><code>import calendar
 
-# Verificar si un any és bisiest
-print("¿2024 és bisiest?", calendar.isleap(2024))
+# Verificar si un any és de traspàs
+print("¿2024 és de traspàs?", calendar.isleap(2024))
 
-# Obtenir el calendari de gener 2025
-print(calendar.month(2025, 1))</code></pre>
+# Obtenir el calendari de novembre 2026
+print(calendar.month(2026, 11))</code></pre>
+<pre><code>   November 2026
+Mo Tu We Th Fr Sa Su
+                   1
+ 2  3  4  5  6  7  8
+ 9 10 11 12 13 14 15
+16 17 18 19 20 21 22
+23 24 25 26 27 28 29
+30</code></pre>
+<!--  Si volem el calendari en castella o valencia
+import locale
+locale.setlocale(locale.LC_TIME, "Spanish_Spain.1252")
+o
+locale.setlocale(locale.LC_TIME, "Valencian_Spain.1252")
+i
+print(calendar.month(2026, 11))   ==> el posa en el idioma de setlocale
+-->
+<pre><code># Altra funció que dona informació...
+primer_dia, dies_mes = calendar.monthrange(2026, 11)
+primer_dia  ->  calendar.SUNDAY
+dies_mes    ->    30
+
+</code></pre>
 
     <h2>Mòdul <code>zoneinfo</code> (Python 3.9+)</h2>
     <p>Aquest mòdul permet gestionar zones horàries de manera més senzilla i eficient.</p>
@@ -1933,18 +1996,72 @@ Joan;21;ASIX</pre>
   </ol>
 </div>
 
-  <div class="activitat">
-  <strong>Activitat 1</strong>
+<hr><h3>Exercicis de llistes</h3>
+  <div class="activitat2">
+  <p> Crea una llista anomenada material amb els elements següents: "ratolí", "teclat", "monitor", "impressora". </p>
+  Eixida: Mostra la llista completa. Mostra el primer i l'últim element. Canvia "monitor" per "portàtil".  Afig "altaveus" al final.  Elimina "teclat". Mostra la llista resultant.
+  </div>
+
+
+  <div class="activitat2">
   <p>Fes un programa que donat un nombre n, demane n strings i els guarde en una llista  </p>
   
   Entrada: un nombre n.<br>
   Procés: demana n vegades un string, i cada vegada l'afegix a la llista <br>
-  Eixida: Dir per pantalla la llista sencera
+  Eixida: Dir per pantalla la llista sencera, i dir quants elements té la llista. Mostra el primer i l'últim element de la llista.
 </div>
 
-  <div class="activitat">
-  <strong>Activitat 2</strong>
-  <p>Fes un programa que donat un nombre n, demane n strings i els guarde en una llista. <br>
+
+  <div class="activitat2">
+   <p> Sense executar el codi, indica què mostrarà cada instrucció </p>
+  <pre>numeros = [10, 20, 30, 40, 50]
+
+print(numeros[1])
+print(numeros[-1])
+print(numeros[-3])
+
+numeros[0] = 100
+del numeros[2]
+
+print(numeros)</pre>
+  </div>
+
+    <div class="activitat2">
+   <p> Partint de la llista: <code>colors = ["roig", "verd", "blau"]</code>, Realitza les operacions següents: </p>
+  <pre>Inserta "groc" en la posició 1.
+Afig "negre" al final.
+Elimina "verd".
+Elimina l'últim element utilitzant pop().
+Mostra la llista final.</pre>
+<p>Indica com canvien les posicions dels elements després de cada operació.</p>
+  </div>
+
+
+  <div class="activitat2">
+   <p>Executa mentalment les operacions i indica el resultat de cada llista: </p>
+  <pre>a = [1, 2]
+b = [1, 2]
+
+a.append([3, 4])
+b.extend([3, 4])
+
+print(a)
+print(b)</pre>
+<p>Explica per què els resultats són diferents. </p>
+  </div>
+
+
+    <div class="activitat2">
+   <p> Donana la llista <code>tasques = ["instal·lar", "configurar", "provar", "documentar", "entregar"]</code>  </p>
+  <pre>Extrau l'últim element amb pop() i guarda'l en una variable.
+Extrau l'element de la posició 2.
+Mostra els dos elements extrets.
+Mostra la llista resultant.</pre>
+  </div>
+
+
+  <div class="activitat2">
+   <p>Fes un programa que donat un nombre n, demane n strings i els guarde en una llista. <br>
 Els strings poden ser numeros, paraules, simbols, però no poden contindre espais. <br>
 Una vegada creada la llista, s'ha de recorrer per vore si hi ha algun element que siga un numero, i en eixe cas, posar en eixa posició, el valor numeric</p>
   
@@ -1953,30 +2070,356 @@ Una vegada creada la llista, s'ha de recorrer per vore si hi ha algun element qu
   Eixida: Dir per pantalla la llista sencera.
 </div>
 
+ <div class="activitat2">
+  <p>Donada la llista: <code>dies = ["dilluns", "dimarts", "dimecres", "dijous", "divendres", "dissabte", "diumenge"]</code> , Indica quin resultat s'obté amb: </p>
+  <pre>print(dies[1:4])
+print(dies[:3])
+print(dies[4:])
+print(dies[-3:])
+print(dies[:])</pre>
+<p>Després, crea una nova llista (a partir de la que tens) que continga únicament els dies del cap de setmana.</p>
+    </div>
+
+
+  <div class="activitat2">
+  <p>Crea una llista amb els nombres següents: <code>notes = [4, 7, 3, 9, 5, 8]</code>  </p>
+  <p>Recorre la llista mitjançant índexs i substitueix totes les notes inferiors a 5 per un 5. <br>
+Mostra la llista final.</p>
+  </div>
+
+
+  <div class="activitat2">
+  <p>Una estació meteorològica registra les temperatures següents: <code>temperatures = [18, 22, 19, 25, 17, 28, 21]</code>  </p>
+  <p>Fes un programa que: <br>
+1. Mostre totes les temperatures. <br>
+2. Mostre la temperatura amb el seu índex. <br>
+3. Calcule i mostre quantes temperatures hi ha. <br>
+4. Mostre les temperatures superiors a 20 graus.</p>
+  </div>
+  
+  
+  <div class="activitat2">
+  <p>Donada la cadena: <code>text = "INFORMATICA"</code>  </p>
+  <p>Converteix-la en una llista de caràcters. <br>
+Mostra el tercer caràcter. <br>
+Canvia el primer caràcter per una i minúscula. <br>
+Torna a convertir la llista en una cadena utilitzant join().  <br>
+Mostra la cadena resultant.</p>
+  </div>
+  
+  
+  <div class="activitat2">
+  <p> Donada la llista: <code>paraules = ["Python", "és", "un", "llenguatge", "de", "programació"]</code> </p>
+  <p>Uneix les paraules en una cadena separades per espais. <br>
+Uneix-les separades per guions. <br>
+Uneix-les sense cap separador.</p> 
+  </div>
+
+  <div class="activitat2">
+  <p> Sense executar el codi, indica què mostrarà: </p>
+  <pre>a = [10, 20, 30]
+b = a
+
+b[0] = 99
+b.append(40)
+
+print(a)
+print(b)</pre>
+  <p>Explica per què es produeix aquest resultat.</p>
+  </div>
+
+  <div class="activitat2">
+  <p>Analitza el codi:  </p>
+  <pre>a = [1, 2, 3]
+b = a.copy()
+
+b[0] = 100
+b.append(4)
+
+print(a)
+print(b)</pre>
+<p>Quin resultat s'obté?  <br>
+Per què a no canvia?  <br>
+Modifica el codi per fer la còpia utilitzant list().  <br>
+Torna a modificar-lo per fer-la utilitzant [:].</p>
+  </div>
+
+  <div class="activitat2">
+  <p> Donada la llista: <code>noms = ["anna", "pere", "maria", "joan"]</code> </p>
+  <p>Utilitza comprensió de llistes per: <br>
+1. Crear una llista amb tots els noms en majúscules. <br>
+2. Crear una llista amb tots els noms en minúscules. <br>
+3. Crear una llista amb la longitud de cada nom. <br>
+4. Crear una llista únicament amb els noms que tinguen més de quatre caràcters.</p>
+  </div>
+
+  <div class="activitat2">
+  <p> Analitza les llistes següents: </p>
+  <pre>a = [True, True, True]
+b = [True, False, True]
+c = [0, 1, 2]
+d = [1, 2, 3]</pre>
+<p>Indica el resultat de:</p>
+  <pre>all(a)
+any(a)
+
+all(b)
+any(b)
+
+all(c)
+any(c)
+
+all(d)
+any(d)</pre>
+Explica per què all(c) i any(c) tenen eixos resultats.
+  </div>
+
+<!--<div class="activitat2">
+<p>  </p> 
+</div> -->
+ 
+<!-- 
+<hr> <hr>  <h3>Operacions agregades</h3>
+
+<div class="activitat2">
+  <p>Donada la llista de notes:</p>
+  <pre>notes = [7, 4, 9, 6, 4, 8, 5, 10, 3, 4]</pre>
+  <p>Fes un programa que mostre:</p>
+  <ul>
+    <li>La suma de totes les notes.</li>
+    <li>La nota més alta i la més baixa.</li>
+    <li>El nombre total de notes.</li>
+    <li>La mitjana de les notes.</li>
+  </ul>
+</div>
+
+<div class="activitat2">
+  <p>Donada la llista:</p>
+  <pre>nombres = [12, 5, 8, 21, 30, 7, 14, 3, 18]</pre>
+  <p>Sense executar el codi, indica què mostrarà cada instrucció:</p>
+  <pre>print(sum(nombres))
+print(max(nombres))
+print(min(nombres))
+print(len(nombres))
+print(sum(nombres) / len(nombres))</pre>
+  <p>Explica què calcula cadascuna de les operacions.</p>
+</div>
+
+<div class="activitat2">
+  <p>Fes un programa que demane a l'usuari 5 nombres i els guarde en una llista.</p>
+  <p><strong>Eixida:</strong> Mostra la llista, la suma dels nombres, el nombre més gran i el més menut.</p>
+</div>
+
+<div class="activitat2">
+  <p>Donada la llista:</p>
+  <pre>fruites = ["poma", "pera", "plàtan", "poma", "cirera", "poma", "pera"]</pre>
+  <p>Fes un programa que:</p>
+  <ul>
+    <li>Comprove si existeix la fruita "cirera".</li>
+    <li>Comprove si existeix la fruita "meló".</li>
+    <li>Mostre quantes vegades apareix "poma".</li>
+    <li>Mostre la posició de la primera aparició de "pera".</li>
+  </ul>
+</div>
+
+<div class="activitat2">
+  <p>Analitza el codi següent sense executar-lo:</p>
+  <pre>nombres = [4, 8, 2, 8, 5, 8, 9]
+
+print(nombres.index(8))
+print(nombres.count(8))
+print(nombres.index(8, 2))
+print(nombres.index(5))</pre>
+  <p>Indica el resultat de cada instrucció i explica per què les dues crides a <code>index()</code> amb el valor 8 poden donar posicions diferents.</p>
+</div>
+
+<div class="activitat2">
+  <p>Fes un programa que demane una paraula i una lletra. El programa ha de comprovar si la lletra apareix en la paraula i, si existeix, mostrar la posició de la primera aparició i quantes vegades apareix.</p>
+  <p>Si la lletra no existeix, ha de mostrar un missatge indicant-ho, sense provocar cap error.</p>
+</div>
+
+<div class="activitat2">
+  <p>Donada la llista:</p>
+  <pre>nombres = [15, 3, 27, 8, 12, 1, 19]</pre>
+  <p>Ordena la llista de menor a major i mostra el resultat. Després, ordena-la de major a menor.</p>
+  <p>Mostra també la llista original després de cada operació i comprova si s'ha modificat.</p>
+</div>
+
+<div class="activitat2">
+  <p>Analitza el codi següent sense executar-lo:</p>
+  <pre>a = [8, 3, 6, 1, 9]
+b = sorted(a)
+c = a.sort()
+
+print(a)
+print(b)
+print(c)</pre>
+  <p>Indica què mostrarà cada instrucció. Explica la diferència entre <code>sorted()</code> i <code>sort()</code>.</p>
+</div>
+
+<div class="activitat2">
+  <p>Donada la llista:</p>
+  <pre>colors = ["roig", "verd", "blau", "groc", "negre"]</pre>
+  <p>Fes les operacions següents:</p>
+  <ul>
+    <li>Ordena alfabèticament la llista.</li>
+    <li>Inverteix l'ordre actual dels elements utilitzant <code>reverse()</code>.</li>
+    <li>Crea una nova llista amb els elements en ordre invers utilitzant <code>reversed()</code>.</li>
+  </ul>
+  <p>Comprova si les operacions han modificat la llista original.</p>
+</div>
+
+<div class="activitat2">
+  <p>Donada la llista:</p>
+  <pre>notes = [4, 7, 3, 9, 5, 8, 2, 10, 6, 4]</pre>
+  <p>Utilitza comprensió de llistes per crear:</p>
+  <ul>
+    <li>Una llista amb les notes aprovades (majors o iguals a 5).</li>
+    <li>Una llista amb les notes suspeses.</li>
+    <li>Una llista amb les notes superiors a 7.</li>
+    <li>Una llista amb les notes iguals a 4.</li>
+  </ul>
+</div>
+
+<div class="activitat2">
+  <p>Una empresa registra les edats dels seus treballadors:</p>
+  <pre>edats = [17, 25, 42, 16, 31, 58, 19, 65, 38, 15]</pre>
+  <p>Fes un programa que cree tres llistes diferents utilitzant comprensió de llistes:</p>
+  <ul>
+    <li>Menors de 18 anys.</li>
+    <li>Persones entre 18 i 35 anys (inclosos).</li>
+    <li>Persones majors de 35 anys.</li>
+  </ul>
+  <p>Mostra les tres llistes i quantes persones hi ha en cadascuna.</p>
+</div>
+
+<div class="activitat2">
+  <p>Donada la llista:</p>
+  <pre>preus = [10, 25, 8, 40, 15, 30]</pre>
+  <p>Utilitza comprensió de llistes per crear una nova llista amb tots els preus incrementats un 10%.</p>
+  <p>Mostra la llista original i la nova llista.</p>
+</div>
+
+<div class="activitat2">
+  <p>Una botiga té els productes i els seus preus:</p>
+  <pre>productes = ["ratolí", "teclat", "monitor", "cable"]
+preus = [15, 25, 150, 8]</pre>
+  <p>Fes un programa que:</p>
+  <ul>
+    <li>Mostre cada producte amb el seu preu.</li>
+    <li>Indique quin és el producte més car i el seu preu.</li>
+    <li>Indique quin és el producte més barat i el seu preu.</li>
+    <li>Cree una nova llista amb els preus inferiors a 30 euros.</li>
+  </ul>
+  <p>Pots utilitzar els índexs de les llistes per relacionar cada producte amb el seu preu.</p>
+</div>
+
+<div class="activitat2">
+  <p>Tenim una llista de persones i el seu cicle formatiu:</p>
+  <pre>alumnes = [
+    ("Anna", "DAW"),
+    ("Joan", "ASIX"),
+    ("Pere", "DAW"),
+    ("Maria", "ASIX"),
+    ("Laura", "DAM"),
+    ("Pau", "DAW"),
+    ("Marta", "DAM")
+]</pre>
+  <p>Fes un programa que agrupe els alumnes segons el seu cicle formatiu, utilitzant un diccionari.</p>
+  <p><strong>Eixida esperada:</strong> Un diccionari on cada clau siga un cicle i el valor siga una llista amb els noms dels alumnes corresponents.</p>
+</div>
+
+<div class="activitat2">
+  <p>Tenim una llista de productes i les seues categories:</p>
+  <pre>productes = [
+    ("ratolí", "perifèrics"),
+    ("teclat", "perifèrics"),
+    ("Ubuntu", "programari"),
+    ("monitor", "perifèrics"),
+    ("Windows", "programari"),
+    ("SSD", "components"),
+    ("RAM", "components")
+]</pre>
+  <p>Agrupa els productes segons la seua categoria utilitzant un diccionari.</p>
+  <p>Mostra el diccionari resultant.</p>
+</div>
+
+<div class="activitat2">
+  <p>Fes un programa que demane a l'usuari 10 nombres enters i els guarde en una llista.</p>
+  <p>Una vegada introduïts, el programa ha de:</p>
+  <ul>
+    <li>Mostrar els nombres ordenats de menor a major.</li>
+    <li>Calcular la mitjana.</li>
+    <li>Mostrar els nombres superiors a la mitjana.</li>
+    <li>Indicar quantes vegades apareix el nombre més gran.</li>
+  </ul>
+</div>
+
+<div class="activitat2">
+  <p>Una acadèmia registra les notes dels seus alumnes:</p>
+  <pre>notes = [4, 7, 9, 3, 6, 8, 5, 10, 2, 7, 6, 4]</pre>
+  <p>Fes un programa que genere un resum amb:</p>
+  <ul>
+    <li>Nombre total d'alumnes.</li>
+    <li>Nota mitjana.</li>
+    <li>Nota màxima i mínima.</li>
+    <li>Nombre d'aprovats i suspesos.</li>
+    <li>Percentatge d'aprovats.</li>
+    <li>Una llista ordenada de les notes.</li>
+  </ul>
+</div>
+
+<div class="activitat2">
+  <p>Una botiga registra les vendes de diferents productes:</p>
+  <pre>vendes = [
+    ("ratolí", 15),
+    ("teclat", 25),
+    ("ratolí", 15),
+    ("monitor", 150),
+    ("teclat", 25),
+    ("ratolí", 15),
+    ("monitor", 150)
+]</pre>
+  <p>Fes un programa que agrupe les vendes per producte i calcule quantes unitats s'han venut de cada producte.</p>
+  <p><strong>Eixida esperada:</strong> Un diccionari on cada producte siga una clau i el valor siga el nombre d'unitats venudes.</p>
+</div>  -->
+
+
 </section>
+
+
+
+
+<section id="altres-recursos">
+      <hr><h2>Comprova el teu progrés...</h2>
+    <div id="progress-container">
+    <div id="progress-bar"></div>  </div>
+    <div id="percentatge-text"></div>  
+
+    <div class="quiz-container">
+        <strong><div id="pregunta-text"></div> </strong>
+        <div id="options-container" class="options">
+        </div>
+
+        <p id="feedback"></p>
+        <button id="btn-pista" onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
+        <button id="btn-seguent" onclick="seguentPregunta()">      ➕ Següent pregunta </button>
+        <button id="btn-reiniciar" onclick="carregarPreguntes('RA4')">🔁 Reiniciar</button>
+        <p id="pista"></p>
+          
+   </section>
+
 
 </main>
 
+<script src="scriptsunitats.js"></script>
+
 <script>
-
-  // Per poder copiar codi en el porta-retalls. S'ha de posar un botó en cada <pre>
-      //  <div class="pre-container">
-      //    <button class="copy-button">Copia Codi !</button>
-  document.addEventListener('DOMContentLoaded', function () {
-    const buttons = document.querySelectorAll('.copy-button');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', function () {
-        const code = this.nextElementSibling.innerText;
-        navigator.clipboard.writeText(code).then(() => {
-          this.innerText = ' ✔ Copiat!';
-          setTimeout(() => this.innerText = 'Copia Codi !', 3000);
-        });
-      });
-    });
-  });
-
+  // Executar en carregar la pàgina
+  window.onload = carregarPreguntes('RA4');
+  
 </script>
+
 
 </body>
 </html>

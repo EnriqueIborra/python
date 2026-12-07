@@ -489,6 +489,13 @@ else:
     pass  # No hace nada, pero se puede dejar como espacio para agregar código más tarde</code></pre>
 <p>El <code>pass</code> és útil quan necessites una sintaxi vàlida sense que el codi realitze cap acció.</p>
 
+<hr><h2>Bucles en una sola línia</h2>
+<p>En Python és perfectament vàlid escriure un bucle en una sola línia</p>
+<pre># Exemples
+for i in range(5): print(i) 
+while i<5 : print(i) ; i = i+1 </pre>
+
+<p>Però... encara que és vàlid, és preferible utilitzar una instrucció per línia i mantindre la indentació, ja que facilita la lectura del codi.</p>
           
 </section>
 
@@ -2094,26 +2101,7 @@ random.shuffle(nombres)   # modifica la llista original (in-place) i no retorna 
 <script>
   // Executar en carregar la pàgina
   window.onload = carregarPreguntes('RA3_F');
-
-
-
-  // Per poder copiar codi en el porta-retalls. S'ha de posar un botó en cada <pre>
-      //  <div class="pre-container">
-      //    <button class="copy-button">Copia Codi !</button>
-  document.addEventListener('DOMContentLoaded', function () {
-    const buttons = document.querySelectorAll('.copy-button');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', function () {
-        const code = this.nextElementSibling.innerText;
-        navigator.clipboard.writeText(code).then(() => {
-          this.innerText = ' ✔ Copiat!';
-          setTimeout(() => this.innerText = 'Copia Codi !', 3000);
-        });
-      });
-    });
-  });
-
+  
 </script>
 
 
