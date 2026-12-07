@@ -1,0 +1,229 @@
+[
+  {
+    "CE": "3e3",
+    "titol": "Què ocorre quan una funció en Python arriba al final sense executar cap instrucció 'return'?",
+    "titol-curt": "Retorn implícit de None",
+    "pista": "Pensa en el valor que Python utilitza quan una funció no retorna explícitament cap resultat.",
+    "opcions": [
+      {
+        "text": "La funció retorna 'None'.",
+        "correcte": true,
+        "feedback": "Correcte. Si una funció acaba sense executar 'return', Python retorna implícitament 'None'. Per exemple, una funció que només fa 'print()' no retorna el text imprés."
+      },
+      {
+        "text": "La funció retorna automàticament '0'.",
+        "correcte": false,
+        "feedback": "No. Python no assigna automàticament el valor '0' a una funció sense 'return'. El valor de retorn implícit és 'None'."
+      },
+      {
+        "text": "La funció provoca un 'ValueError' perquè sempre ha de tindre un 'return'.",
+        "correcte": false,
+        "feedback": "No. 'return' és opcional. Una funció pot executar-se perfectament sense 'return'; en aquest cas, el valor retornat implícitament és 'None'."
+      },
+      {
+        "text": "La funció retorna l'última expressió que haja calculat.",
+        "correcte": false,
+        "feedback": "No. Python no retorna automàticament l'última expressió d'una funció. Cal utilitzar 'return' per indicar explícitament quin valor es vol retornar."
+      }
+    ]
+  },
+  {
+    "CE": "3e3",
+    "titol": "Què ocorre en executar el codi següent? <br><code>def modificar_x():<br>&nbsp;&nbsp;x = 20<br>x = 10<br>modificar_x()<br>print(x)</code>",
+    "titol-curt": "Àmbit local d'una variable",
+    "pista": "Fixa't en l'àmbit de la variable 'x' creada dins de la funció.",
+    "opcions": [
+      {
+        "text": "S'imprimeix '10', perquè la 'x' de dins de la funció és una variable local.",
+        "correcte": true,
+        "feedback": "Correcte. L'assignació 'x = 20' dins de la funció crea una variable local. No modifica la variable global 'x', que continua valent '10'."
+      },
+      {
+        "text": "S'imprimeix '20', perquè una variable creada dins d'una funció modifica la variable global amb el mateix nom.",
+        "correcte": false,
+        "feedback": "No. Una assignació dins d'una funció crea una variable local si no s'utilitza 'global'. Per tant, la 'x' global continua valent '10'."
+      },
+      {
+        "text": "Es produeix un 'NameError' perquè no es pot utilitzar una variable amb el mateix nom dins i fora d'una funció.",
+        "correcte": false,
+        "feedback": "No. És perfectament possible tindre variables locals i globals amb el mateix nom. En aquest cas són variables diferents."
+      },
+      {
+        "text": "S'imprimeixen els dos valors, '10' i '20', perquè Python mostra automàticament les variables locals.",
+        "correcte": false,
+        "feedback": "No. La funció no conté cap 'print()', només assigna '20' a la seua variable local. L'únic 'print()' és posterior a la crida i mostra la 'x' global, que val '10'."
+      }
+    ]
+  },
+  {
+    "comentari": "3f - us de moduls ",
+    "CE": "3f",
+    "titol": "Què és un mòdul en Python?",
+    "titol-curt": "Concepte de mòdul",
+    "pista": "Pensa en la unitat bàsica que permet organitzar i reutilitzar codi Python.",
+    "opcions": [
+      {
+        "text": "Un fitxer amb extensió '.py' que pot contindre funcions, classes i variables reutilitzables.",
+        "correcte": true,
+        "feedback": "Correcte. Un mòdul és un fitxer Python que pot contindre funcions, classes i variables, i el seu codi es pot reutilitzar important-lo des d'altres programes."
+      },
+      {
+        "text": "Una carpeta que conté diversos fitxers Python relacionats entre si.",
+        "correcte": false,
+        "feedback": "Aquesta definició correspon més bé a un paquet. Un mòdul és un únic fitxer Python, mentre que un paquet és una col·lecció de mòduls organitzats en un directori."
+      },
+      {
+        "text": "Una funció especial que s'executa automàticament quan comença qualsevol programa Python.",
+        "correcte": false,
+        "feedback": "No. Un mòdul és un fitxer que conté codi reutilitzable. En importar-lo, es pot accedir a les funcions, variables o classes que conté."
+      },
+      {
+        "text": "Un fitxer que només pot contindre funcions i que no permet definir variables ni classes.",
+        "correcte": false,
+        "feedback": "No. Un mòdul pot contindre diferents elements de Python, entre ells funcions, classes i variables, com mostra l'exemple amb 'saludar()' i 'PI'."
+      }
+    ]
+  },
+  {
+    "CE": "3f",
+    "titol": "Després d'executar 'import mi_modulo', com s'ha d'utilitzar la funció 'saludar()' que està definida dins del mòdul?",
+    "titol-curt": "Accedir a funcions d'un mòdul",
+    "pista": "Quan s'importa tot el mòdul, el seu nom passa a formar part de l'espai de noms utilitzat per accedir als seus elements.",
+    "opcions": [
+      {
+        "text": "'mi_modulo.saludar(\"Ana\")'",
+        "correcte": true,
+        "feedback": "Correcte. Quan s'utilitza 'import mi_modulo', cal indicar l'espai de noms del mòdul, seguit d'un punt i del nom de l'element: 'mi_modulo.saludar()'."
+      },
+      {
+        "text": "'saludar(\"Ana\")', perquè les funcions del mòdul passen automàticament a l'espai de noms global.",
+        "correcte": false,
+        "feedback": "No. Amb 'import mi_modulo', la funció continua dins de l'espai de noms del mòdul. Per això cal escriure 'mi_modulo.saludar()'."
+      },
+      {
+        "text": "'mi_modulo::saludar(\"Ana\")', perquè els elements dels mòduls s'accedeixen mitjançant dos punts.",
+        "correcte": false,
+        "feedback": "No. En Python s'utilitza un punt ('.') per accedir a un element d'un espai de noms. La sintaxi correcta és 'mi_modulo.saludar()'."
+      },
+      {
+        "text": "'import mi_modulo.saludar(\"Ana\")', perquè cal tornar a importar la funció cada vegada que s'utilitza.",
+        "correcte": false,
+        "feedback": "No. El mòdul només s'importa amb 'import mi_modulo'. Després, els seus elements es poden utilitzar mitjançant l'espai de noms 'mi_modulo'."
+      }
+    ]
+  },
+  {
+    "CE": "3g",
+    "titol": "Observa el codi següent. Què ocorrerà si s'executa directament 'mi_script.py'?<br><code><br>def funcion_util():<br>&nbsp;&nbsp;&nbsp;&nbsp;print('Funció util')<br>if __name__ == '__main__':<br>&nbsp;&nbsp;&nbsp;&nbsp;print('Programa principal')<br>&nbsp;&nbsp;&nbsp;&nbsp;funcion_util()</code>  ",
+    "titol-curt": "Execució directa d'un script",
+    "pista": "Quan el fitxer s'executa directament, la condició compara '__name__' amb '\"__main__\"'.",
+    "opcions": [
+      {
+        "text": "S'imprimeixen 'Programa principal' i després 'Funció util'.",
+        "correcte": true,
+        "feedback": "Correcte. En executar directament el fitxer, '__name__' val '\"__main__\"'. Per tant, s'executa el bloc i, dins d'aquest, primer es mostra 'Programa principal' i després es crida 'funcion_util()'."
+      },
+      {
+        "text": "Només s'imprimeix 'Funció util', perquè el bloc 'if' només serveix per definir funcions.",
+        "correcte": false,
+        "feedback": "No. El bloc 'if __name__ == \"__main__\":' no defineix funcions: conté codi que s'executarà quan el fitxer es pose en marxa directament."
+      },
+      {
+        "text": "No s'imprimeix res, perquè '__name__' mai pot tindre el valor '\"__main__\"'.",
+        "correcte": false,
+        "feedback": "No. Quan un fitxer Python s'executa directament, '__name__' pren precisament el valor '\"__main__\"', per la qual cosa la condició és verdadera."
+      },
+      {
+        "text": "S'imprimeix només 'Programa principal', perquè una funció definida abans del bloc 'if' no pot ser cridada des d'aquest.",
+        "correcte": false,
+        "feedback": "No. Una funció definida abans del bloc pot ser cridada perfectament des de dins d'aquest. En aquest cas s'executen les dues instruccions."
+      }
+    ]
+  },
+  {
+    "comentari": "3g - us de __main__ ",
+    "CE": "3g",
+    "titol": "Quina és la finalitat principal de la construcció 'if __name__ == \"__main__\":' en un programa Python?",
+    "titol-curt": "Finalitat de __main__",
+    "pista": "Pensa què ha de passar quan el fitxer s'executa directament i què ha de passar quan s'importa.",
+    "opcions": [
+      {
+        "text": "Fer que un bloc de codi només s'execute quan el fitxer es posa en marxa directament.",
+        "correcte": true,
+        "feedback": "Correcte. La construcció permet diferenciar entre executar el fitxer directament i importar-lo com a mòdul. El bloc només s'executa en el primer cas."
+      },
+      {
+        "text": "Fer que totes les funcions del fitxer s'executen automàticament quan el mòdul és importat.",
+        "correcte": false,
+        "feedback": "No. Precisament serveix per evitar que el codi principal del bloc s'execute quan el fitxer és importat com a mòdul."
+      },
+      {
+        "text": "Indicar a Python quin és el nom de la primera funció que ha d'executar del fitxer.",
+        "correcte": false,
+        "feedback": "No. '__main__' no identifica una funció. El seu objectiu és comprovar si el fitxer s'està executant directament."
+      },
+      {
+        "text": "Impedir que el fitxer puga ser importat des d'un altre programa Python.",
+        "correcte": false,
+        "feedback": "No. El fitxer continua podent importar-se. El que s'evita és que el codi situat dins del bloc 'if' s'execute automàticament durant la importació."
+      }
+    ]
+  },
+  {
+    "comentari": "3h - ASCII i Unicode",
+    "CE": "3h",
+    "titol": "Quina és la principal diferència entre l'ASCII original i Unicode?",
+    "titol-curt": "ASCII i Unicode",
+    "pista": "Pensa en la quantitat i varietat de caràcters que pot representar cada estàndard.",
+    "opcions": [
+      {
+        "text": "ASCII original utilitza 7 bits i representa 128 caràcters, mentre que Unicode permet representar caràcters de molts idiomes, símbols i emojis.",
+        "correcte": true,
+        "feedback": "Correcte. ASCII original utilitza valors del 0 al 127 i està limitat principalment a l'alfabet anglès i alguns símbols. Unicode amplia enormement el conjunt de caràcters representables."
+      },
+      {
+        "text": "ASCII utilitza 8 bits i Unicode només 7 bits, però Unicode inclou els mateixos caràcters que ASCII.",
+        "correcte": false,
+        "feedback": "No. ASCII original utilitza 7 bits, mentre que Unicode no està limitat a 7 bits. Unicode defineix un conjunt molt més ampli de caràcters i pot utilitzar codificacions com UTF-8 i UTF-16."
+      },
+      {
+        "text": "ASCII i Unicode representen exactament els mateixos caràcters, però Unicode utilitza números diferents per a cada caràcter.",
+        "correcte": false,
+        "feedback": "No. Unicode comparteix els primers caràcters amb ASCII, però també inclou molts més caràcters, com lletres d'altres idiomes, símbols matemàtics i emojis."
+      },
+      {
+        "text": "ASCII només serveix per a números, mentre que Unicode és el que permet representar lletres i símbols.",
+        "correcte": false,
+        "feedback": "No. ASCII també representa lletres, signes de puntuació i altres símbols. La diferència principal és que el conjunt original d'ASCII és molt més limitat que Unicode."
+      }
+    ]
+  },
+  {
+    "CE": "3h",
+    "titol": "Quina és la finalitat principal de normalitzar cadenes Unicode amb 'unicodedata.normalize(\"NFC\", text)'?",
+    "titol-curt": "Normalització de cadenes Unicode",
+    "pista": "Pensa en el problema que apareix quan dos textos es veuen igual però tenen representacions Unicode diferents.",
+    "opcions": [
+      {
+        "text": "Convertir diferents representacions Unicode equivalents en una forma normalitzada, facilitant comparacions coherents entre cadenes.",
+        "correcte": true,
+        "feedback": "Correcte. La normalització NFC pot convertir una seqüència com 'e' + accent combinant en la forma composta 'é', de manera que representacions visualment equivalents puguen coincidir en la comparació."
+      },
+      {
+        "text": "Convertir qualsevol cadena Unicode a ASCII per eliminar els caràcters que no formen part de l'alfabet anglès.",
+        "correcte": false,
+        "feedback": "No. La normalització Unicode no converteix les cadenes a ASCII. El seu objectiu és unificar representacions Unicode equivalents segons una forma de normalització."
+      },
+      {
+        "text": "Transformar sempre cada caràcter compost en dos caràcters independents per facilitar-ne el processament.",
+        "correcte": false,
+        "feedback": "No. Això descriu més aviat una forma descomposta com NFD. NFC busca la forma composta quan és possible."
+      },
+      {
+        "text": "Eliminar les marques combinants de totes les cadenes perquè els accents no afecten mai les comparacions.",
+        "correcte": false,
+        "feedback": "No. La normalització no consisteix a eliminar els accents. En NFC, per exemple, una lletra base i una marca combinant poden convertir-se en un únic caràcter compost."
+      }
+    ]
+  }
+]
