@@ -1,28 +1,74 @@
-:root{
-    --radius:16px;
-    --shadow:
-        0 10px 30px rgba(0,0,0,.25);
-    --transition:.25s ease;
-}
 
 * {
     box-sizing: border-box;
     scroll-behavior: smooth;
   }
 
+:root {
+    --bg-color:   #f4f6f8;
+    --bg-color2:  #f0ed9d;  
+    --text-color: #333;
+    --text-color-head: #1f3c88;
+    --header-bg:  #1e3a8a;
+    --sidebar-bg: #2563eb;
+    --link-bg:    #3b82f6;
+    --link-hover: #60a5fa;
+    --section-bg: white;
+    --footer-bg:  #1e3a8a;
+    --nav1: #1f3c88;
+    --nav2: #dee269;
+    --textnav:  white;
+    --gradr1:  #8f3636;
+    --gradr2: #d65858 ;
+    --gradv1:  #469438 ;  
+    --gradv2:  #68ec8d;
+    --alert: #f1ad79; ;
+    --tips: #b1e8c6 ;
+    --preg: #edec94  ;
+    --h1: #6b3082; 
+    --h2: #1f3c88;
+    --radius:16px;
+    --shadow:    0 10px 30px rgba(0,0,0,.25);
+    --transition:.25s ease;
+  }
+
+body.dark-mode {
+    --bg-color2:   #1e1e2e;
+    --bg-color:  #424262; 
+    --text-color: #e0e0e0;
+    --text-color-head: #2c57c2;
+    --header-bg: #30496f;
+    --sidebar-bg: #1e293b;
+    --link-bg: #334155;
+    --link-hover: #475569;
+    --section-bg: #2d2d44;
+    --footer-bg: #111827;
+    --nav1: #170c38;
+    --nav2: #331c8f;
+    --textnav:  #a3a3a3;
+    --gradr1: #200d0d ;
+    --gradr2:  #481d1d;
+    --gradv1:  #469438 ;  
+    --gradv2:  #68ec8d;
+    --alert: #b86059; ;
+    --tips: #84ad93 ;
+    --preg: #6b6905  ;   
+    --h1: #7a5a87; 
+    --h2: #364f8d;
+  }
+
   body {
     margin: 0;
     font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(to right, #f8f9f9, #9dc1f0);
-    background: linear-gradient(to right, #f8f9f9, #f0ed9d);
-    color: #333;
+    background: linear-gradient(to right, var(--bg-color) , var(--bg-color2));
+    color: var(--text-color);
   }
 
   header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: white;
+    background: var(--bg-color);
     padding: 10px 30px;
     height: 70px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
@@ -38,21 +84,8 @@
 
   header h1 {
     font-size: 22px;
-    color: #1f3c88;
+    color: var(--text-color-head);
     margin: 0;
-  }
-
-  nav {
-    width: 260px;
-    background: linear-gradient(180deg, #1f3c88, #2e86de);
-    background: linear-gradient(180deg, #1f3c88, #dee269);
-    color: white;
-    padding: 100px 20px 30px;
-    position: fixed;
-    height: 100vh;
-    overflow-y: auto;
-    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
-    top: 0;
   }
 
  main {
@@ -61,7 +94,7 @@
   }
 
   section {
-    background: white;
+    background: var(--section-bg);
     margin-bottom: 40px;
     padding: 30px;
     border-radius: 16px;
@@ -69,16 +102,18 @@
     scroll-margin-top: 100px; /* Ajusta aquest valor segons l'alçada del teu header */
   }
 
-  /* les fulles de repas  i de seguretat canvia el color, perquè és un nivell més /
-  .repas {
-    background: linear-gradient(180deg, #399c5f, #50d889);
+
+  nav {
+    width: 260px;
+    background: linear-gradient(180deg, var(--nav1) , var(--nav2) );
     color: white;
+    padding: 100px 20px 30px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.1);
+    top: 0;
   }
-/* les fulles de repas  i de seguretat canvia el color, perquè és un nivell més /
-  .segu {
-    background: linear-gradient(180deg, #8f3636, #d65858);
-    color: white;
-  }  */
 
   nav h2 {
     font-size: 18px;
@@ -101,13 +136,13 @@
   }
 
   h1 {
-    color: #691f87;
+    color: var(--h1);
     font-size: 28px;
     margin-bottom: 10px;
   }
 
   h2 {
-    color: #1f3c88;
+    color: var(--h2);
     font-size: 24px;
     margin-bottom: 10px;
   }
@@ -141,6 +176,24 @@
 }
 
 
+/* les fulles de repas  i de seguretat canvia el color, perquè és un nivell més */
+.repas {
+    background: linear-gradient(180deg,var(--gradv1) , var(--gradv2));
+    color: white;
+  }
+/* les fulles de repas  i de seguretat canvia el color, perquè és un nivell més */
+.segu {
+    background: linear-gradient(180deg,var(--gradr1) , var(--gradr2));
+    color: white;
+  }
+/* les fulles de dates()  canvia el color, perquè és un nivell més */
+ .dates {
+    background: linear-gradient(180deg, #469438, #68ec8d);
+    color: white;
+  }
+/* .repas .segu .dates  son pagines auxiliars al temari de ASGBD  */
+
+
 
 .code-type{
   position: absolute;
@@ -153,8 +206,6 @@
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.2s;
-
-
 }
 
 .copy-button  {
@@ -182,15 +233,17 @@
 
 pre {
   background: #f7f9fc;
+  background-color: #f4f4f4;
+  border: 1px solid #ccc;
   border-radius: 8px;
   overflow-x: auto;
   font-family: 'Courier New', monospace;
-  background-color: #f4f4f4;
   padding: 10px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
   width: 100%;
-  overflow-x: auto;
+}
+body.dark-mode pre {
+  background-color: #343451;
+ 
 }
 
 .pre-container pre{
@@ -211,9 +264,18 @@ th, td {
 th {
   background-color: #e0e0ff;
 }
+body.dark-mode th {
+  background-color: #343451;
+  color: #7cacca;
+}
+
+body.dark-mode a {
+    color: #7cacca;
+}
 
 /*       Cuadros colors informatius*/
-.activitat, .activitat2, .alert, .tips, .info { position:relative;
+.activitat, .activitat2, .alert, .tips, .info { 
+    position:relative;
     margin:30px 0;
     padding:22px 25px;
     border-left:6px solid;
@@ -237,16 +299,22 @@ body.dark-mode .tips {
   background: #84b196;
   border-left: 6px solid #27ae60;
 }
+body.dark-mode .tips pre {
+  background-color: #769b85;
+}
 
 .activitat, .activitat2 {
   background: #fde2e2;
   border-left: 6px solid #d32f2f;
 }
 
-body.dark-mode .activitat {
+body.dark-mode .activitat, .activitat2  {
   background: #6b3a3a;
   border-left: 6px solid #ef5350;
 }
+
+body.dark-mode .activitat pre {  background-color: #8d4a4a; }
+body.dark-mode .activitat2 pre {  background-color: #8d4a4a; }
 
 .info {
   background: #dceeff;
@@ -285,6 +353,8 @@ details[open] {
   padding: 8px;
   border-radius: 6px;
 }
+/* fi  <details> i <summary>,    */
+
 
 
 /* Per a RA*/
@@ -296,6 +366,14 @@ details[open] {
     margin-right: 15px;
     margin-left: 30%;
     margin-bottom: 10px;}
+/* fi  Per a RA*/
+
+/*    resaltar el <code>  
+body code { background-color: #cecee3;
+  color: #2284c1; }
+body.dark-mode code {background-color: #343451;
+  color: #3f93c7;   }
+*/
 
 
     /* test final unitat*/
@@ -309,7 +387,7 @@ details[open] {
             text-align: center;
         }
 
-.quiz-container #pregunta-text pre { text-align:left ; }
+.quiz-container #pregunta-text pre  { text-align:left ; }
 
  body.dark-mode .quiz-container  {
             background: rgb(51, 41, 80); }
@@ -389,3 +467,48 @@ body.dark-mode #progress-container { background: #17283b;}
     display: block;
     margin-bottom: 10px;
 }
+ /* fi codi per autonumerar activitats*/
+
+
+ 
+ /*  posar/ llevar   dark mode    */
+  .theme-toggle {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    width: 50px;
+    height: 26px;
+    background: #ccc;
+    border-radius: 13px;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    padding: 0;
+  }
+  .theme-toggle::before {
+    content: "";
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    margin: 2px;
+    transition: transform 0.3s ease;
+  }
+  body.dark-mode .theme-toggle {
+    background: #666;
+  }
+  body.dark-mode .theme-toggle::before {
+    transform: translateX(24px);
+    background: #9f9f9f;
+  }
+  .hgi-sun-01 {
+      transform: translateX(-24px);
+  }
+  body.dark-mode .hgi-moon-02 {
+    transform: translateX(5px);
+}
+ /*  fi  posar/ llevar   dark mode    */
+
+

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
 </head>
 <body>
+  <button class="theme-toggle" onclick="toggleTheme()">  <i class="hgi hgi-stroke hgi-sun-01" id="theme-icon"></i>  </button>  
 
   <header>
     <a href="index.html"><img src="imgs/phyton2-rbg.png" alt="python"></a>
@@ -44,7 +45,7 @@
      <p>Alguns conceptes fonamentals en POO són:</p>
 
 <ul>
-  <li> <b>Classe</b>, com a plantilla o model que defineix les característiques i el comportament dels objectes.</li>
+  <li> <b>Classe</b>, com a plantilla o model que defineix les característiques i el comportament dels objectes de la mateixa classe.</li>
   <li><b>Objecte</b>, com a instància d'una classe amb un estat i un comportament propis.</li>
   <li><b>Atribut</b>, que representa les dades o propietats d'un objecte.</li>
   <li><b>Mètode</b>, que defineix les operacions que pot realitzar un objecte.</li>
@@ -164,8 +165,8 @@ altre_cotxe = Cotxe("Honda", "Civic", "blau")           </code></pre>
      <p>Per accedir a un mètode o un atribut d'un objecte, s'ha de posar el nom del objecte, seguit d'un punt (.) i seguit del nom del mètode o atribut</p>
      <p>La diferència entre mètode i atribut es pot notar en que en el mètode sempre hi ha parèntesi () , i en l'atribut no</p>
          <pre><code># Accedir als atributs i mètodes
-print( el_meu_cotxe.marca )     # Output: Toyota   . Després de marca no hi ha parèntesi
-el_meu_cotxe.descriure()      # Output: Aquest cotxe és un roig Toyota Corolla.            </code></pre>
+print( el_meu_cotxe <b>.marca</b> )     # Output: Toyota   . Després de ".marca" no hi ha parèntesi
+el_meu_cotxe<b>.descriure()</b>     # Output: Aquest cotxe és un roig Toyota Corolla.            </code></pre>
 
 </section>
 
@@ -449,26 +450,10 @@ gc.collect()  # Força la neteja de memòria</code></pre>
 
 </main>
 
-<script>
 
-  // Per poder copiar codi en el porta-retalls. S'ha de posar un botó en cada <pre>
-      //  <div class="pre-container">
-      //    <button class="copy-button">Copia Codi !</button>
-  document.addEventListener('DOMContentLoaded', function () {
-    const buttons = document.querySelectorAll('.copy-button');
+<script src="scriptsunitats.js"></script>
 
-    buttons.forEach(button => {
-      button.addEventListener('click', function () {
-        const code = this.nextElementSibling.innerText;
-        navigator.clipboard.writeText(code).then(() => {
-          this.innerText = ' ✔ Copiat!';
-          setTimeout(() => this.innerText = 'Copia Codi !', 3000);
-        });
-      });
-    });
-  });
 
-</script>
 
 </body>
 </html>

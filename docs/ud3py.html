@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
 </head>
 <body>
+  <button class="theme-toggle" onclick="toggleTheme()">  <i class="hgi hgi-stroke hgi-sun-01" id="theme-icon"></i>  </button>  
 
   <header>
     <a href="index.html"><img src="imgs/phyton2-rbg.png" alt="python"></a>
@@ -181,7 +182,7 @@ for e in llista: print(e)    # e serà un element de la llista en cada iteració
                              # e pot ser de qualsevol tipus, inclòs llista (llista niada)
 l = len(llista)
 for i in range(l):
-        print(llista[i])     #  i serà un numero de 0 a len(llista)  , llista(i) serà l'element
+        print(llista[i])     #  i serà un numero de 0 a (l-1)  , llista(i) serà l'element
         llista[i]=None       #  A més a més, d'esta forma es pot modificar el valor d'un element !!!
 
 for index, l in enumerate(llista): print(index, l)   

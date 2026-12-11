@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
 </head>
 <body>
+  <button class="theme-toggle" onclick="toggleTheme()">  <i class="hgi hgi-stroke hgi-sun-01" id="theme-icon"></i>  </button>  
 
   <header>
     <a href="index.html"><img src="imgs/phyton2-rbg.png" alt="python"></a>
@@ -34,17 +35,67 @@
 
 <section id="escritura">
   <div class="ras">RA5. Realitza operacions d’entrada i eixida d’informació, utilitzant procediments específics del llenguatge i llibreries de classes. </div>
-    <h1>Escritura de dades en Python (EIXIDA)</h1>
-    <h2>Funció <code>print()</code></h2>
+     <h1>Entrada i Eixida</h1>
+     <p>Quan un programa funciona, normalment necessita rebre informació i mostrar o guardar resultats.</p>
+  
+  <ul> Aquestes dos operacions s'anomenen:
+  <li>Entrada (input): informació que entra al programa.</li>
+  <li>Eixida (output): informació que ix del programa.</li>
+</ul>    
+<p>Podem imaginar un programa com una màquina</p>
+<pre>             ENTRADA
+                ↓
+        ┌────────────────┐
+        │    PROGRAMA    │
+        │                │
+        │ Processa dades │
+        └────────────────┘
+                ↓
+              EIXIDA</pre>
+<p>Per exemple, un programa que calcula l'àrea d'un rectangle</p>
+<pre>Entrada → base i altura
+              ↓
+          programa
+              ↓
+Eixida → àrea del rectangle</pre>
+<p>Quan pensem en entrada i eixida d'informació,   és habitual imaginar-nos un programa que 
+  pregunta alguna cosa a l'usuari i després mostra el resultat per pantalla:</p>
+<p>En Python, la forma més senzilla i habitual de fer-ho és:  <br>
+input() → entrada des del teclat.  <br>
+print() → eixida per la pantalla.</p>
+<p>Però entrada i eixida són conceptes molt més amplis que input() i print().</p>
 
-    <p>
-        La funció <code>print()</code> en Python és una de les més utilitzades i serveix per a mostrar missatges, dades o qualsevol eixida per pantalla a la consola. 
-        És molt versàtil i permet personalitzar què i com es mostra la informació.
-    </p>
+<ul> Exemples d'entrada d'informació des d'una font al programa
+  <li>⌨️ el teclat</li>
+  <li>📄 un fitxer</li>
+  <li>🗄️ una base de dades</li>
+  <li>🌐 Internet o una API</li>
+  <li>🖱️ el ratolí</li>
+  <li>📷 una càmera</li>
+  <li>🎙️ un micròfon</li>
+  <li>🔌 un altre dispositiu o programa</li>
+</ul>
+
+<ul> Exemples d'eixida d'informació des del programa cap a una font
+  <li>🖥️ la pantalla</li>
+  <li>📄 un fitxer</li>
+  <li>🗄️ una base de dades</li>
+  <li>🌐 Internet o una API</li>
+  <li>🖨️ una impressora</li>
+  <li>🔊 un altaveu</li>
+  <li>🖼️ una interfície gràfica</li>
+  <li>⚙️ un altre programa o dispositiu</li>
+</ul>
+<hr>
+   <h1>Escritura de dades en Python (EIXIDA)</h1>
+   <p>L'eixida és la informació que el programa proporciona a l'exterior.
+La forma més habitual en Python és  <code>print()</code></p>
+   <h2>Funció <code>print()</code></h2>
+
+    <p>         La funció <code>print()</code> en Python és una de les més utilitzades i serveix per a mostrar missatges, dades o qualsevol eixida per pantalla a la consola. 
+        És molt versàtil i permet personalitzar què i com es mostra la informació.     </p>
     
-    <p>
-        Per defecte, <code>print()</code> afegeix un salt de línia (<code>\n</code>) al final de cada línia impresa.
-    </p>
+    <p>         Per defecte, <code>print()</code> afegeix un salt de línia (<code>\n</code>) al final de cada línia impresa.     </p>
     
     <pre><code>C:\Users\enrique>python
 Python 3.13.1 (tags/v3.13.1:0671451, Dec  3 2024, 19:06:28) [MSC v.1942 64 bit (AMD64)] on win32
@@ -320,7 +371,7 @@ $ python3 programa.py Juan --edat 25
     <li><code>"b"</code>: Mode binari (es pot combinar amb altres, per exemple <code>"rb"</code>).</li>
     <li><code>"t"</code>: Mode text (mode per defecte, combinable amb <code>"r"</code>, <code>"w"</code>, etc.).</li>
   </ul>
-  
+    
   <h3>Lectura de fitxers</h3>
   
   <h4>Llegir tot el contingut</h4>
@@ -374,6 +425,12 @@ with open("fitxer.txt", "w") as fitxer:
         contingut = fitxer.read()
 except FileNotFoundError:
     print("El fitxer no existeix.")
+
+try:
+    with open("nom_fitxer.txt", "x") as fitxer:
+        fitxer.write("Hola")
+except FileExistsError:
+    print("El fitxer ja existeix")    
     </pre>
   </li>
   <li>
@@ -617,26 +674,8 @@ entrada.bind("<Key>", tecla_premuda)
 
 </main>
 
-<script>
+<script src="scriptsunitats.js"></script>
 
-  // Per poder copiar codi en el porta-retalls. S'ha de posar un botó en cada <pre>
-      //  <div class="pre-container">
-      //    <button class="copy-button">Copia Codi !</button>
-  document.addEventListener('DOMContentLoaded', function () {
-    const buttons = document.querySelectorAll('.copy-button');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', function () {
-        const code = this.nextElementSibling.innerText;
-        navigator.clipboard.writeText(code).then(() => {
-          this.innerText = ' ✔ Copiat!';
-          setTimeout(() => this.innerText = 'Copia Codi !', 3000);
-        });
-      });
-    });
-  });
-
-</script>
 
 </body>
 </html>

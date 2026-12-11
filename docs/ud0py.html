@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
 </head>
 <body>
+  <button class="theme-toggle" onclick="toggleTheme()">  <i class="hgi hgi-stroke hgi-sun-01" id="theme-icon"></i>  </button>  
 
   <header>
     <a href="index.html"><img src="imgs/phyton2-rbg.png" alt="python"></a>
@@ -901,7 +902,7 @@ L'important és explicar les decisions de manera clara.
       <hr><h2>Comprova el teu progrés...</h2>
     <div id="progress-container">
     <div id="progress-bar"></div>  </div>
-    <!-- <div id="percentatge-text">0%</div>  -->
+    <div id="percentatge-text"></div> 
 
     <div class="quiz-container">
         <h4 id="pregunta-text"></h4>
@@ -909,9 +910,9 @@ L'important és explicar les decisions de manera clara.
         </div>
 
         <p id="feedback"></p>
-        <button onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
+        <button id="btn-pista" onclick="mostrarPista()">🕵️‍♂️ Vols una pista?</button>
         <button id="btn-seguent" onclick="seguentPregunta()">      ➕ Següent pregunta </button>
-        <button onclick="carregarPreguntes('RA1__1')">🔁 Reiniciar</button>
+        <button id="btn-reiniciar" onclick="carregarPreguntes('RA1__1')">🔁 Reiniciar</button>
         <p id="pista"></p>
          
    </section>
@@ -923,26 +924,7 @@ L'important és explicar les decisions de manera clara.
 <script>
   // Executar en carregar la pàgina
   window.onload = carregarPreguntes('RA1__1');
-
-
-  // Per poder copiar codi en el porta-retalls. S'ha de posar un botó en cada <pre>
-      //  <div class="pre-container">
-      //    <button class="copy-button">Copia Codi !</button>
-  document.addEventListener('DOMContentLoaded', function () {
-    const buttons = document.querySelectorAll('.copy-button');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', function () {
-        const code = this.nextElementSibling.innerText;
-        navigator.clipboard.writeText(code).then(() => {
-          this.innerText = ' ✔ Copiat!';
-          setTimeout(() => this.innerText = 'Copia Codi !', 3000);
-        });
-      });
-    });
-  });
-
-</script>
+</script> 
 
 </body>
 </html>

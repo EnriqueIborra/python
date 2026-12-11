@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
 </head>
 <body>
+  <button class="theme-toggle" onclick="toggleTheme()">  <i class="hgi hgi-stroke hgi-sun-01" id="theme-icon"></i>  </button>  
 
   <header>
     <a href="index.html"><img src="imgs/phyton2-rbg.png" alt="python"></a>
@@ -472,26 +473,8 @@ bfs(graph, 'A') # Sortida: A B C D
 
 </main>
 
-<script>
+<script src="scriptsunitats.js"></script>
 
-  // Per poder copiar codi en el porta-retalls. S'ha de posar un botó en cada <pre>
-      //  <div class="pre-container">
-      //    <button class="copy-button">Copia Codi !</button>
-  document.addEventListener('DOMContentLoaded', function () {
-    const buttons = document.querySelectorAll('.copy-button');
-
-    buttons.forEach(button => {
-      button.addEventListener('click', function () {
-        const code = this.nextElementSibling.innerText;
-        navigator.clipboard.writeText(code).then(() => {
-          this.innerText = ' ✔ Copiat!';
-          setTimeout(() => this.innerText = 'Copia Codi !', 3000);
-        });
-      });
-    });
-  });
-
-</script>
 
 </body>
 </html>

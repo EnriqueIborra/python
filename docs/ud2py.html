@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="https://cdn.hugeicons.com/font/hgi-stroke-rounded.css" />
 </head>
 <body>
+  <button class="theme-toggle" onclick="toggleTheme()">  <i class="hgi hgi-stroke hgi-sun-01" id="theme-icon"></i>  </button>  
 
   <header>
     <a href="index.html"><img src="imgs/phyton2-rbg.png" alt="python"></a>
@@ -95,20 +96,26 @@ print("La inicial del teu nom és:", inicial)
 print("D'aquí", anys_per_100, "anys tindràs 100 anys")
 print("D'aquí 10 anys tindràs", edat_mes_10)
 print("El doble de la teva edat és", edat_doble)               </code></pre>
-      
-        <img src="imgs/sequencial.png" alt="sequencial" class="imatge-dreta" width="15%">
-        <p>           En este exemple, el programa executa primer les peticions de dades amb <code>input</code>, després
-            realitza uns càlculs i per fi imprimeix els resultats. No hi ha condicions ni bucles ni salts, per tant, cada instrucció es fa de manera seqüencial.         </p>
-      
-        <h3>Fluxe de Control</h3>
+          
+<div class="mermaid imatge-dreta">
+flowchart TD
+    A([Inici]) --> B[Tasca 1]
+    B --> C[Tasca 2]
+    C --> D([Fi])     </div>  
+
+    <p>           En este exemple, el programa executa primer les peticions de dades amb <code>input</code>, després
+        realitza uns càlculs i per fi imprimeix els resultats. No hi ha condicions ni bucles ni salts, per tant, cada instrucció es fa de manera seqüencial.         </p>
+    
+    <h3>Fluxe de Control</h3>
+    
+    <p>En l'execució <strong>seqüencial</strong> , el flux de control sempre segueix el codi de dalt a baix. No hi ha salts de línia ni condicions que puguen alterar aquest ordre.         </p>
+    <p>  Això és el que fa que el programa siga molt senzill de comprendre i mantenir en comparació amb programes més complexos 
+        que utilitzen altres estructures de control com condicions, bucles o funcions.         </p>
         
-        <p>En l'execució seqüencial, el flux de control sempre segueix el codi de dalt a baix. No hi ha salts de línia ni condicions que puguen alterar aquest ordre.         </p>
-        <p>  Això és el que fa que el programa siga molt senzill de comprendre i mantenir en comparació amb programes més complexos 
-            que utilitzen altres estructures de control com condicions, bucles o funcions.         </p>
-        <p>L'execució seqüencial és la forma més bàsica d'execució en un programa. Cada línia s'executa una darrere de l'altra. 
-            Encara que aquest tipus d'execució és útil per a programes senzills, la majoria de programes utilitzen estructures de 
-            control com <code>if</code>, <code>for</code>, <code>while</code>, etc., per gestionar fluxos de control més complexos.       </p>
-        <pre><code># En python es poden posar més d'una instrucció en una sola línia usant el  ;  
+    <p>L'execució seqüencial és la forma més bàsica d'execució en un programa. Cada línia s'executa una darrere de l'altra. 
+        Encara que aquest tipus d'execució és útil per a programes senzills, la majoria de programes utilitzen estructures de 
+        control com <code>if</code>, <code>for</code>, <code>while</code>, etc., per gestionar fluxos de control més complexos.       </p>
+    <pre><code># En python es poden posar més d'una instrucció en una sola línia usant el  ;  
 # Estes instruccions s'executaran seqüencialment
 x = 10 ; y = 12 ; z = x + y ; print(z) ; print(type(z))
 22
@@ -131,8 +138,18 @@ x = (1 + 2 + 3 + 4 +
 
 
 
+
   <section id="seleccio">
-        <img src="imgs/condicional.png" alt="condicional" class="imatge-dreta" width="35%">
+ <div class="mermaid imatge-dreta">
+flowchart TD
+    A([Inici]) --> B[/Llegir edat/]
+    B --> |IF| C{Edat >= 18?}
+    C -->|Sí| D[/Mostrar "Major d'edat"/]
+    C -->|No| E[/Mostrar "Menor d'edat"/]
+    D --> F([Fi])
+    E --> F
+</div>
+      
         <h2>Execució condicional en Python</h2>
         <p>Quan programem, sovint necessitem que el programa prenga decisions.</p>
         <ul> Per exemple:
@@ -211,19 +228,34 @@ else:
 
   <h2>Exemple d'ús del condicional <code>if</code> amb <code>elif</code> i  <code>else</code></h2>      
   <p>Quan tenim més de dues possibilitats, podem utilitzar <code>elif</code>.</p>
-<pre><img src="imgs/if-elif.png" alt="if" class="imatge-dreta" width="30%">
-<code>n = float(input("Quina nota has tret en l'examen?"))
-if n<=4:
+<!-- <img src="imgs/if-elif.png" alt="if" class="imatge-dreta" width="30%"> -->
+<pre><code>n = float(input("Quina nota has tret en l'examen?"))
+if n < 5:
     print ("Suspes")
-elif n<=6:
+elif n < 7:
     print("Aprovat")
-elif n<=8:
+elif n < 9 :
     print("Notable")
 else:
-    print("Excelent")          </code>   </pre>    
+    print("Excel·lent")          </code>   </pre>    
+<div class="mermaid">
+flowchart LR
+    A([Inici]) --> B[/Llegir nota n/]
+    B --> |IF| C{n < 5?}
+    C -->|Sí| D[/Mostrar "Suspes"/]
+    C -->|No-ELIF| E{n < 7?}
+    E -->|Sí| F[/Mostrar "Aprovat"/]
+    E -->|No-ELIF| G{n < 9?}
+    G -->|Sí| H[/Mostrar "Notable"/]
+    G -->|No-ELSE| I[/Mostrar "Excel·lent"/]
+    D --> J([Fi])
+    F --> J
+    H --> J
+    I --> J
+</div>        
     
-    <p>Python comprova les condicions de dalt cap avall. 
-        Quan troba una condició certa, executa el seu bloc i ja no comprova els elif següents.</p>    
+    <p>Python comprova les condicions de dalt cap avall (en el codi). (En este diagrama, de esquerra a dreta !)
+        Quan troba una condició certa, executa el seu bloc i ja no comprova els <code>ELIF</code> següents.</p>    
     <p>Per tant, l'ordre de les condicions és important. </p>
     <pre><code>if 
 ↓
@@ -233,18 +265,25 @@ elif
 ↓
 else    </code></pre>
 <p> .. i executa només el <strong>primer bloc</strong> que compleix la seua condició.</p>
- <p> ==> L'else no porta una condició. S'executa quan <strong>cap</strong> condició dels if-elif es compleix.</p>
- <p> ==> En Python pots tenir <code>if</code> seguit de diversos <code>elif</code> sense <code>else</code>. 
+ <p> ==> L' <code>ELSE</code> no porta una condició. S'executa quan <strong>cap</strong> condició dels <code>IF-ELIF</code> es compleix.</p>
+ <p> ==> En Python pots tenir <code>IF</code> seguit de diversos <code>ELIF</code> sense <code>ELSE</code>. 
     Si cap condició és certa, simplement no s'executa cap bloc.</p>
-<p> ==> <code>if</code> és obligatori, <code>elif i else</code> són opcionals.</p>    
-<p> ==> Podem tenir tants <code>elif</code> com necessitem, però només un <code>else</code>, i sempre és l'última alternativa.</p>
+<p> ==> <code>IF</code> és obligatori, <code>ELIF i ELSE</code> són opcionals.</p>    
+<p> ==> Podem tenir tants <code>ELIF</code> com necessitem, però només un <code>ELSE</code>, i sempre és l'última alternativa.</p>
  
     <hr>  <h2>Condicional en una sola línia</h2>
       <p> Si la estructura no té la part del <code><strong>else</strong></code> i només té una línia, 
         no és necessari indentar, tot i que és habitual fer-ho així:   </p>
       
-      <pre><img src="imgs/if.png" alt="if" class="imatge-dreta" width="20%"><code># Exemple
-if edat >= 18: print("Eres major d'edat")</code>  </pre>
+      <pre><code># Exemple
+if edat >= 18: print("Eres major d'edat")</code> <div class="mermaid" >
+flowchart LR
+    A([Inici]) --> B[/Llegir edat/]
+    B --> |IF| C{Edat >= 18?}
+    C -->|Sí| D[/Mostrar "Major d'edat"/]
+    C -->|No| F
+    D --> F([Fi])
+</div>   </pre>
 
    <hr>   <h2>Condicional Ternari en Python</h2>
       <p>Aquesta estructura permet assignar un valor a una variable segons una condició en una sola línia de codi, evitant així la necessitat de tenir un bloc de codi amb múltiples línies.</p>   
@@ -354,7 +393,17 @@ match value:
 
 
   <section id="repeticio">
-<img src="imgs/bucle.png" alt="bucles" class="imatge-dreta" width="20%">
+
+<div class="mermaid imatge-dreta">
+flowchart TD
+    A([Inici]) --> B[i = 1]
+    B --> |WHILE| C{i <= 5?}
+    C -->|Sí| D[/Mostrar i/]
+    C -->|No| F[/Acaba/]
+    D --> E[i = i + 1]
+    E --> C
+    F --> G((Fi))
+</div>
 <h1>Bucles en Python</h1>
     <p>Els bucles són una estructura essencial en la programació que permet repetir un conjunt d'operacions múltiples vegades.
         També s'anomenen <strong>ESTRUCTURES DE REPETICIÓ</strong>
@@ -2097,12 +2146,32 @@ random.shuffle(nombres)   # modifica la llista original (in-place) i no retorna 
 
 </main>
 
+<script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+mermaid.initialize({
+    startOnLoad: true,
+    theme: 'base',
+    themeVariables: {
+        primaryColor: '#e3f2fd',
+        primaryTextColor: '#1565c0',
+        primaryBorderColor: '#1976d2',
+        lineColor: '#9977ff',
+        secondaryColor: '#fff3e0',
+        tertiaryColor: '#e8f5e9',
+        fontFamily: 'Arial',
+        fontSize: '18px'
+    }
+});    
+</script>
+
+
 <script src="scriptsunitats.js"></script>
 
 <script>
   // Executar en carregar la pàgina
   window.onload = carregarPreguntes('RA3_F');
-  
+ 
 </script>
 
 
